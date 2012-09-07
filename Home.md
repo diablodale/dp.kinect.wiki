@@ -1,1 +1,3 @@
-Welcome to the dp.kinect wiki!
+During the Beta period, there is little documentation specific to dp.kinect. I recommend you reference the documentation for [jit.openni](https://github.com/diablodale/jit.openni/wiki) and look a the descriptive information in the Max inspector.
+
+The output of the external should be equivalent to jit.openni. Any difference is a bug and I request you report it at https://github.com/diablodale/dp.kinect/issues.
