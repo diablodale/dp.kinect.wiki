@@ -1,11 +1,15 @@
-The below documentation is being revised during the Beta period. Other than this, there is little documentation specific to dp.kinect. Until it is completed use the descriptive information available in the Max inspector for dp.kinect and look at the included demo patcher for usage examples.
+Documentation for dp.kinect is available below, in the descriptive information readily available in the Max inspector for dp.kinect, or implied with the usage examples in the included demo patcher.
 
-The output of the external should be equivalent to jit.openni. Any difference is a bug and I request you report it at https://github.com/diablodale/dp.kinect/issues. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute.
+The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below could be a bug. If you find unknown issues, I request you report them at https://github.com/diablodale/dp.kinect/issues. 
 
 ##dp.kinect Setup#
 * Windows 32-bit compatible OS (Windows 7 is recommended, Win8 has not been tested)
-* Cycling74 Max/MSP/Jitter 5.1.9+
-* Microsoft Kinect SDK v1.5+
+* Cycling74 Max/MSP/Jitter 5.1.9+  http://cycling74.com/downloads/
+* Microsoft Kinect SDK v1.5+  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
+
+Microsoft licensing terms apply and they enforce them through different API behaviors. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
+
+**Caution:** Installing the official Microsoft Kinect driver and the SensorKinect driver for OpenNI is not supported. You should have only one installed at the same time.
 
 ##Major Features#
 * Image and depth sensor output in several formats and sizes
@@ -77,7 +81,7 @@ D = negative of Y value in meters or mm
 
 `skeletonformat:` choice for the format of messages on the 5th outlet where 0=OSC, 1=max route friendly
 
-`posconfidence:` position confidence must be this value or higher; ranges from 0.0-1.0
+`posconfidence:` position confidence must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect. Therefore setting this attribute to 0.4 will generate the same results as setting it to 0.5.
 
 `verbose:` enables verbose error messages to be output in the Max window
 
@@ -87,7 +91,7 @@ D = negative of Y value in meters or mm
 
 `sync:` synchronizes the depth, color, and skeleton frames to be within 1/60th of a second. If they are not within 1/60th of a second, the frames are discarded. If you set this value to be 1, it is possible for you to bang the object yet not always get matricies output.
 
-`orientformat:` choice of skeleton joint orientation format where 0=quaternion, 1=4x4 rotation matrix
+`orientformat:` choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, 3=4x4 rotation matrix in absolute coordinates
 
 `align:` enables the alignment of the color frame to the depth frame
 
@@ -153,34 +157,36 @@ Example native OSC output:
 
     /floor 0.0 -925.784 0.0 0.128 0.9721 0.0472
 
-# **DOCUMENTATION BELOW HAS NOT YET BEEN UPDATED FOR DP.KINECT **#
-
 ###Skeleton Joint Data#
-Skeleton joint data is generated when `@skeleton` is enabled. Orientation can be optionally enabled with @skeleton=2. Note that the orientation data is output as 9 floats. The first three are the direction of the joint's +X axis given as a 3-vector in the world coordinate system, the second three are the +Y axis direction, and the third three are the +Z axis direction.
+Skeleton joint data is generated when `@skeleton` is enabled and orientation can be optionally enabled with @skeleton=2. The x, y, z are real-world coordinates relative to the Kinect are output is influenced by `@distmeter` and `@flipx`. More info about joint positions is available at http://msdn.microsoft.com/en-us/library/hh973074.aspx
 
-The user generator from PrimeSense called NITE as of 8 August 2011 has only three possible confidence values [0.0, 0.5, 1.0]. If you filter out confidence=0.5 values, it is equivalent to turning off their skeleton heuristics. You can do this in the XML files to save some CPU cycles using the following
+The optional orientation data can be output in four formats/coordinate spaces as controlled by `@orientformat`. The output format and values of the orientation data are different than with jit.openni. You will need to account for this in your patch logic/math.
 
-    <Node type="User">
-        <Configuration>
-            <Property type="int" name="SkeletonHeuristics" value="0"/>
-        </Configuration>
-    </Node>
+The orientation data is output in your choice of a quaternion (4 floats) or 4x4 rotation matrix (16 floats). If you were to look at the 3x3 rotation matrix within the 4x4, the first three are the direction of the joint's +X axis given as a 3-vector in the chosen coordinate space, the second three are the +Y axis direction, and the third three are the +Z axis direction.
 
-The format of the native OSC message `skeleton_format=0` with orientation data is:
+The coordinate space for the orientation data is in your choice of the absolute world coordinate space or in a hierarchical rotation coordinate space. This is different than OpenNI (which jit.openni uses) where rotations are relative to a T pose.
 
-    /skel/userid/jointname x y z confidPosition Xx Xy Xz Yx Yy Yz Zx Zy Zz orientPosition
+Details on the orientation data can bev found at http://msdn.microsoft.com/en-us/library/hh973073.aspx
 
-The format of the native max route friendly message `skeleton_format=1` with orientation data is:
+The format of the native OSC message `@skeletonformat=0` with no orientation data:
 
-    skel userid jointname x y z confidPosition Xx Xy Xz Yx Yy Yz Zx Zy Zz orientPosition
+    /skel/userid/jointname x y z confidence
 
-The format of the OSCeleton legacy message `skeleton_format=2`:
+The format of the native OSC message `@skeletonformat=0` with orientation data `@orientformat=0`:
 
-    /joint jointname userid x y z
+    /skel/userid/jointname x y z confidence qx qy qz qw
 
-* `userid` is an int32 which represents a OpenNI userID, the same userID as in the above events
-* `jointname` is one of the strings listed below representing one of the declared OpenNI skeleton joint types
-* All numbers except `userid` are float32 and are are defined by the `skeleton_value_type` attribute.
+The format of the native OSC message `@skeletonformat=0` with orientation data `@orientformat=2`:
+
+    /skel/userid/jointname x y z confidence m11 m12 m13 m14 m21 m22 m23 m24 m31 m32 m33 m34 m41 m42 m43 m44
+
+The format of the max route friendly message `@skeletonformat=1` with no orientation data:
+
+    skel userid jointname x y z confidence
+
+* `userid` is an int32 which represents a user id, the same user/player id as described in previous sections
+* `x, y, z` are float32 and their values are influenced by `@distmeter` and `@flipx`
+* `jointname` is one of the strings listed below; these are the same joint names as used by jit.openni
 
 Supported `jointname` for all output formats are:
 
@@ -190,10 +196,15 @@ Supported `jointname` for all output formats are:
     l_hip    l_knee    l_ankle    l_foot
     r_hip    r_knee    r_ankle    r_foot
 
-Example native OSC output `skeleton_format=0` for a joint:
+Example native OSC output `@skeletonformat=0 @distmeter=1` for a joint:
 
-    /skel/2/r_shoulder 1200.4 3050.3 4500.6 0.895
+    /skel/2/r_shoulder -1.204 2.053 3.712 0.5
 
-Example native OSC output `skeleton_format=0` for a joint + orientation data:
+Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a joint + orientation data:
 
-    /skel/2/r_shoulder 1200.4 3050.3 4500.6 0.895 1200.4 3050.3 4500.6 1200.4 3050.3 4500.6 1200.4 3050.3 4500.6 0.500
+    /skel/2/r_shoulder 0.21264 -0.229271 0.953592 1.0 0.586775 0.469815 0.567755 -0.335593
+
+##Known Issues#
+* skeleton position in screen coordinate space is not supported at this time
+* joint orientation/rotation is different than in jit.openni and is discussed above
+* Features new to Microsoft Kinect SDK v1.6 are not supported at this time
