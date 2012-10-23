@@ -1,13 +1,16 @@
 Documentation for dp.kinect is available below, in the descriptive information readily available in the Max inspector for dp.kinect, or implied with the usage examples in the included demo patcher.
 
+dp.kinect within the Beta period has a limited lifespan; typically 4 weeks from the release date. The intention is to encourage frequent updating and feedback during the Beta period.
+
 The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below could be a bug. If you find unknown issues, I request you report them at https://github.com/diablodale/dp.kinect/issues. 
 
 ##dp.kinect Setup#
 * Windows 32-bit compatible OS (Windows 7 is recommended, Win8 has not been tested)
 * Cycling74 Max/MSP/Jitter 5.1.9+  http://cycling74.com/downloads/
 * Microsoft Kinect SDK v1.5+  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
+* dp.kinect https://github.com/diablodale/dp.kinect/downloads
 
-Microsoft licensing terms apply and they enforce them through different API behaviors. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
+dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsoft licensing terms apply and their SDK enforces them through different API features/behaviors. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
 **Caution:** Installing the official Microsoft Kinect driver and the SensorKinect driver for OpenNI is not supported. You should have only one installed at the same time.
 
@@ -47,11 +50,13 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 `flipx:` flip/negate the X axis for all data
 
-`floor:` list of 6 floats representing the floor clipping plane. Its values are affected by `@flip` and `@distmeter`. For compatibility with jit.openni, the first 3 are the X, Y, Z coordinates for a point on the plane and the second 3 are the I, J, K of a normal vector. These will be the same values as are output with the floor OSC message. Natively, the Kinect SDK describes the clipping plane as the equation Ax + By + Cz + D = 0. Given the floor output of 6 floats, you can derive the native values:  
-A = the I value given your choice of `@flipx`  
-B = the J value  
-C = the K value  
-D = negative of Y value in meters or mm
+`floor:` list of 6 floats representing the floor clipping plane. Its values are affected by `@flip` and `@distmeter`. For compatibility with jit.openni, the first 3 are the X, Y, Z coordinates for a point on the plane and the second 3 are the I, J, K of a normal vector. These will be the same values as are output with the floor OSC message. Natively, the Kinect SDK describes the clipping plane as an equation. Given the floor output of 6 floats, you can derive the native SDK values:
+
+    Ax + By + Cz + D = 0
+    A = I value; negate if @flipx=1  
+    B = J value  
+    C = K value  
+    D = -Y value; in meters or mm by @distmeter
 
 `smoothing:` 5 floats representing your smoothing configuration, see detail at http://msdn.microsoft.com/en-us/library/jj131024
 
