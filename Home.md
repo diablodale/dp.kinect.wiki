@@ -100,6 +100,10 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 `align:` enables the alignment of the color frame to the depth frame
 
+`iremitter:` enables or disables the infrared emitter; only Kinect for Windows hardware supports this functionality
+
+`accel:` vector pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). Full details in the [Kinect documentation](http://msdn.microsoft.com/en-us/library/nuisensor.inuisensor.nuiaccelerometergetcurrentreading.aspx).
+
 ##User and Skeleton output#
 
 ###User Events#
@@ -212,4 +216,4 @@ Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a
 ##Known Issues#
 * skeleton position in screen coordinate space is not supported at this time
 * joint orientation/rotation is different than in jit.openni and is discussed above
-* Features new to Microsoft Kinect SDK v1.6 are not supported at this time
+* Features new to Microsoft Kinect SDK v1.6 are still being incorporated
