@@ -8,23 +8,24 @@ The output of the external should be equivalent to jit.openni. The attributes ha
 * Windows 32-bit compatible OS (Windows 7 is recommended, Win8 has not been tested)
 * Cycling74 Max/MSP/Jitter 5.1.9+  http://cycling74.com/downloads/
 * Microsoft Kinect SDK v1.5+  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
-* dp.kinect https://github.com/diablodale/dp.kinect/downloads
+* dp.kinect itself from http://hidale.com/dp-kinect/#download
 
 dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsoft licensing terms apply and their SDK enforces them through different API features/behaviors. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
 **Caution:** Installing the official Microsoft Kinect driver and the SensorKinect driver for OpenNI is not supported. You should have only one installed at the same time.
 
 ##Major Features#
-* Image and depth sensor output in several formats and sizes
+* Image and depth sensor output in several formats, sizes, extended ranges, etc.
 * User/player identification as related to the depth sensor output (playermap)
 * User events (e.g. user seen, user lost, etc.)
 * Skeleton joints with orientations, center of mass, floor with all in meters or mm
 * User events, center of mass, and skeleton joints in an native OSC format or max route friendly format
-* Near mode supported
+* Near mode, IR emitter control supported on Kinect for Windows sensors
 * Multiple Kinects supported simultaneously
 * Attributes to filter data based on confidence in the data
 * Smoothing of skeleton data is configurable
 * Camera field of view values, alignment, synchronization of depth/image
+* Accelerometer readings, tilt values, motor control
 * Output is very compatible with the output of jit.openni to aid in migration
 * and more...
 
@@ -74,7 +75,7 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 `depthonlyplayers:` filter the depthmap given identified players. Requires `@depthmap=2`
 
-`depthfov, colorfov:` depth or color camera field of view as a list of two floats: horizontal vertical
+`depthfov, colorfov:` depth or color camera field of view as a list of three floats: horizontal vertical diagonal
 
 `depthfocal, colorfocal:` depth or color camera focal length in pixels
 
@@ -82,7 +83,7 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 `nearmode:` choice of enabling the Kinect's near mode support. Not all hardware supports this mode.
 
-`depthoverflow:` enables output of depthmap overflow values
+`depthrange:` choice of 3 depth ranges: 0=standard, 1=overflow values, 2=extended/no limit
 
 `skeletonformat:` choice for the format of messages on the 5th outlet where 0=OSC, 1=max route friendly
 
@@ -98,11 +99,13 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 `orientformat:` choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, 3=4x4 rotation matrix in absolute coordinates
 
-`align:` enables the alignment of the color frame to the depth frame
+`align:` choice of alignment of the color frame to the depth frame where 0=none, 1=color->depth, 2=depth->color (not that choice 2 is not yet implemented)
 
 `iremitter:` enables or disables the infrared emitter; only Kinect for Windows hardware supports this functionality
 
 `accel:` vector pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). Full details in the [Kinect documentation](http://msdn.microsoft.com/en-us/library/nuisensor.inuisensor.nuiaccelerometergetcurrentreading.aspx).
+
+`hardware:` identifies the model of Kinect hardware attached where 0=unknown, 1=Kinect for XBox, 2=Kinect for Windows
 
 ##User and Skeleton output#
 
@@ -216,4 +219,4 @@ Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a
 ##Known Issues#
 * skeleton position in screen coordinate space is not supported at this time
 * joint orientation/rotation is different than in jit.openni and is discussed above
-* Features new to Microsoft Kinect SDK v1.6 are still being incorporated
+* Features new to Microsoft Kinect SDK v1.6 continue to be incorporated
