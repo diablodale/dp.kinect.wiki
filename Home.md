@@ -26,8 +26,14 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 * Smoothing of skeleton data is configurable
 * Camera field of view values, alignment, synchronization of depth/image
 * Accelerometer readings, tilt values, motor control
+* Two levels of error messages to aid in debugging
 * Output is very compatible with the output of jit.openni to aid in migration
 * and more...
+
+##Known Issues or Limitations#
+* skeleton position in screen coordinate space is not supported at this time
+* joint orientation/rotation is different than in jit.openni and is discussed below
+* The Kinect v1 does not support simultaneous color and IR streams; it is bandwidth limited
 
 ##Max message support#
 `bang:` the Kinect runtime to be queried for any updated data with optional waiting/blocking. AFter this, matrices, user events, user center of mass, and user skeletons are output from the outlets as configured using the dp.kinect configuration attributes.
@@ -89,7 +95,7 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 `posconfidence:` position confidence must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect. Therefore setting this attribute to 0.4 will generate the same results as setting it to 0.5.
 
-`verbose:` enables verbose error messages to be output in the Max window
+`verbose:` enables verbose error messages to be output in the Max window to aid in debugging
 
 `idkinect:` set this to be the USB id for the Kinect associated with the dp.kinect. You can retrieve a list of possible ids using the message `getusbidlist`
 
@@ -215,8 +221,3 @@ Example native OSC output `@skeletonformat=0 @distmeter=1` for a joint:
 Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a joint + orientation data:
 
     /skel/2/r_shoulder 0.21264 -0.229271 0.953592 1.0 0.586775 0.469815 0.567755 -0.335593
-
-##Known Issues#
-* skeleton position in screen coordinate space is not supported at this time
-* joint orientation/rotation is different than in jit.openni and is discussed above
-* Features new to Microsoft Kinect SDK v1.6 continue to be incorporated
