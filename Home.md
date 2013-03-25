@@ -7,7 +7,7 @@ The output of the external should be equivalent to jit.openni. The attributes ha
 ##dp.kinect Setup#
 * Windows 32-bit compatible OS (Windows 7 is recommended, Win8 has not been tested)
 * Cycling74 Max/MSP/Jitter 5.1.9+  http://cycling74.com/downloads/
-* Microsoft Kinect SDK v1.5+  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
+* Microsoft Kinect Runtime or SDK v1.5+  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
 * dp.kinect itself from http://hidale.com/dp-kinect/#download
 
 dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsoft licensing terms apply and their SDK enforces them through different API features/behaviors. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
