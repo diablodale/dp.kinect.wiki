@@ -79,11 +79,19 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 
 `depthmapres:` choice of resolution for depthmap where 0=80x60, 1=320x240, 2=640x480. Not all resolutions are supported given Kinect hardware.
 
+`type:` choice for number format of depthmap matrix (long, float32, or float64)
+
 `depthonlyplayers:` filter the depthmap given identified players. Requires `@depthmap=2`
 
 `depthfov, colorfov:` depth or color camera field of view as a list of three floats: horizontal vertical diagonal
 
 `depthfocal, colorfocal:` depth or color camera focal length in pixels
+
+`irmap:` choice of infrared (ir) data to be output on the 3rd outlet where 0=off, 1=on
+
+`irmapres:` choice of resolution for ir matrix where 0=80x60, 1=320x240, 2=640x480. Not all resolutions are supported given Kinect hardware.
+
+`irtype:` choice for number format of infrared (ir) matrix output (char, long, float32, or float64). Choosing char results in a loss of precision.
 
 `playermap:` choice of playermap to be output on the 4th outlet
 
