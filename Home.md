@@ -30,8 +30,13 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 * Output is very compatible with the output of jit.openni to aid in migration
 * and more...
 
+##Recent Changes##
+v0.6.7 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
+v0.6.6 internal updates and optimizations  
+v0.6.5 fixed some backwards compatibility bugs  
+v0.6.4 Added infrared output
+
 ##Known Issues or Limitations#
-* skeleton position in screen coordinate space is not supported at this time
 * joint orientation/rotation is different than in jit.openni and is discussed below
 * The Kinect v1 does not support simultaneous color and IR streams; it is bandwidth limited
 
