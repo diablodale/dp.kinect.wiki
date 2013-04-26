@@ -31,6 +31,7 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 * and more...
 
 ##Recent Changes##
+v0.6.8 fix for Max 5.x compatibility issue found in v0.6.7
 v0.6.7 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
 v0.6.6 internal updates and optimizations  
 v0.6.5 fixed some backwards compatibility bugs  
