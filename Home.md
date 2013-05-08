@@ -223,8 +223,8 @@ The format of the max route friendly message `@skeletonformat=1` with no orienta
 Supported `jointname` for all output formats are:
 
     head    neck    torso    waist
-    l_collar    l_shoulder    l_elbow    l_wrist    l_hand    l_fingertip
-    r_collar    r_shoulder    r_elbow    r_wrist    r_hand    r_fingertip
+    l_shoulder    l_elbow    l_wrist    l_hand
+    r_shoulder    r_elbow    r_wrist    r_hand
     l_hip    l_knee    l_ankle    l_foot
     r_hip    r_knee    r_ankle    r_foot
 
