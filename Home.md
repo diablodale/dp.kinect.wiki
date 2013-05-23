@@ -31,7 +31,7 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 * and more...
 
 ##Recent Changes##
-v0.7.0 attributes in the inspector are now categorized; general internal improvements
+v0.7.0 attributes in the inspector are now categorized; general internal improvements  
 v0.6.9 fix for Max 5.x compatibility issue found in v0.6.7  
 v0.6.7 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
 v0.6.6 internal updates and optimizations  
