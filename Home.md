@@ -2,17 +2,18 @@ Documentation for dp.kinect is available below, in the descriptive information r
 
 dp.kinect within the Beta period has a limited lifespan; typically 4 weeks from the release date. The intention is to encourage frequent updating and feedback during the Beta period.
 
-The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below could be a bug. If you find unknown issues, I request you report them at https://github.com/diablodale/dp.kinect/issues. 
+The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below may be known or unknown. I request you look at the closed and issues at  https://github.com/diablodale/dp.kinect/issues and open a new issue as needed.
 
 ##dp.kinect Setup#
-* Windows 32-bit compatible OS (Windows 7 is recommended, Win8 has not been tested)
-* Cycling74 Max/MSP/Jitter 5.1.9+  http://cycling74.com/downloads/
-* Microsoft Kinect Runtime or SDK v1.5+  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
+* Windows 7 or Windows 8
+* Cycling74 Max/MSP/Jitter 5.1.9 or newer  http://cycling74.com/downloads/
+* Microsoft Kinect Runtime or SDK v1.5 or newer  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
 * dp.kinect itself from http://hidale.com/dp-kinect/#download
+* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2010 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=5555
 
-dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsoft licensing terms apply and their SDK enforces them through different API features/behaviors. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
+dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsoft enforces some of their licensing terms via Kinect hardware/software which exposes different functionality. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
-**Caution:** Installing the official Microsoft Kinect driver and the SensorKinect driver for OpenNI is not supported. You should have only one installed at the same time.
+**Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
 ##Major Features#
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
@@ -40,10 +41,10 @@ v0.6.4 Added infrared output
 
 ##Known Issues or Limitations#
 * joint orientation/rotation is different than in jit.openni and is discussed below
-* The Kinect v1 does not support simultaneous color and IR streams; it is bandwidth limited
+* The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
 
 ##Max message support#
-`bang:` the Kinect runtime to be queried for any updated data with optional waiting/blocking. AFter this, matrices, user events, user center of mass, and user skeletons are output from the outlets as configured using the dp.kinect configuration attributes.
+`bang:` the Kinect runtime to be queried for any updated data with optional waiting/blocking. After this, matrices, user events, user center of mass, and user skeletons are output from the outlets as configured using the dp.kinect configuration attributes.
 
 `getusbidlist:` returns a list of symbols representing unique USB id's for all Kinects attached to the computer on dumpout. This ID is not specific to a Kinect. Instead, it is specific to the USB connection to a Kinect. If you move a Kinect to a different USB port, you will get a different ID for that Kinect. If you swap identical Kinects on the same USB port, you will likely get the same ID. Be aware of this when you are planning and testing complex installations with multiple Kinects. You can use one of these symbols to set the `@idkinect` attribute of a given dp.kinect.
 
