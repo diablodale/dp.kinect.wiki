@@ -6,7 +6,7 @@ The output of the external should be equivalent to jit.openni. The attributes ha
 
 ##dp.kinect Setup#
 * Windows 7 or Windows 8
-* Cycling74 Max/MSP/Jitter 5.1.9 or newer  http://cycling74.com/downloads/
+* Cycling74 Max/MSP/Jitter 6.x or newer. Max 5.1.9 has only been casually tested http://cycling74.com/downloads/
 * Microsoft Kinect Runtime or SDK v1.5 or newer  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
 * dp.kinect itself from http://hidale.com/dp-kinect/#download
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2010 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=5555
@@ -16,6 +16,7 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
 ##Major Features#
+* **_Beta v0.8.0 was just released!_** The documentation for the new features is still being written. Until it is complete, explore the new demo patcher and the descriptions in the inspector.
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
 * User/player identification as related to the depth sensor output (playermap)
 * User events (e.g. user seen, user lost, etc.)
@@ -32,6 +33,7 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 * and more...
 
 ##Recent Changes##
+v0.8.0 Major feature update. Many features previously private are not public. Wiki documentation is in progress  
 v0.7.0 attributes in the inspector are now categorized; general internal improvements  
 v0.6.9 fix for Max 5.x compatibility issue found in v0.6.7  
 v0.6.7 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
