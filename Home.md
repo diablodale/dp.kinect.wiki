@@ -16,7 +16,7 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
 ##Major Features#
-* **_Beta v0.8.0 was just released!_** The documentation for the new features is still being written. Until it is complete, explore the new demo patcher and the descriptions in the inspector.
+* **_Beta v0.8 was just released!_** The documentation for the new features is still being written. Until it is complete, explore the new demo patcher and the descriptions in the inspector.
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
 * User/player identification as related to the depth sensor output (playermap)
 * User events (e.g. user seen, user lost, etc.)
