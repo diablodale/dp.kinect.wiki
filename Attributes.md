@@ -1,0 +1,101 @@
+dp.kinect supports a normal compliment of Max attributes plus the following. They are grouped here in the same way they are visibly grouped in the Max inspector. Defaults are within brackets [] after the attribute name below, for example: `myattributename [off]`
+
+### Audio and Speech
+
+`autogain [off]` Automatic gain control for audio.
+
+`echocancel [off]` Echo cancellation for audio. Enable this if you will be playing sound from your computer.
+
+`silenceprecise [OS specific]` The number of milliseconds of silence needed before completing a recognition. This attribute is used when the recognition is **not ambiguous**. For example, in a grammar which has two sentences, "new game please" and "new game", a non-ambiguous recognition would be "new game please."
+
+`silencevague [OS specific]` The number of milliseconds of silence to wait before completing a recognition. This attribute is used when the recognition is **ambiguous**. For example, in a grammar which has two sentences, "new game please" and "new game", an ambiguous recognition would be "new game." The value of this attribute must be greater than `silenceprecise`.
+
+`soundinfo [0. 0. 0.]` Three floats which represent the current information about sound the Kinect detects. In order it is: the sound location as degrees off the center axis, the energy of the sound 0.0->1.0, and the confidence of the sound location.
+
+`soundinfooutput [off]` Enables calculation and output of `soundinfo`. You can choose for it to be off, available only on the attribute, or on the attribute + sent out on the OSC/skeleton outlet. 
+
+`speechadapt [on]` Enables constant adaptation of speech recognition to adjust for the current speaker(s). This can cause problems over time in noisy environments or where there are a great number of speakers (in a kiosk environment, for example). For these scenarios and long recognition sessions (a few hours or more), it may be beneficial to turn off adaptation of the acoustic model. This will prevent recognition accuracy from degrading over time and lessen memory usage.
+
+`speechconf [normal]` Your choice (high, normal, no filter) of what speech to be recognized. Your selection and better will be output. For example, the default (normal) will output speech it recognized as having normal confidence or high confidence.
+
+`grammarfile []` The path to the speech recognition grammar file. It is an [GRXML](http://msdn.microsoft.com/en-us/library/hh361658%28v=office.14%29.aspx) file as defined by the [W3C standards](http://www.w3.org/TR/speech-grammar/). The Kinect recognition engine is tuned for command/response type grammars and does not support real-time dictation.
+
+`speechlocale [en-us]` The Kinect supports multiple languages for speech recognition. Set this attribute to an installed language pack combination, for example: fr-fr, de-de, en-gb, ja-jp, es-es. The US English (en-us)language pack is included with the standard Kinect driver setup. You can download [additional language packs](http://go.microsoft.com/fwlink/?LinkID=248679).
+
+`speech [off]` Enables speech recognition and, optionally, speech interference information. All speech recognition or interference information will be output on the OSC/skeleton outlet.
+
+### Remaining Attributes
+The documentation is being updated daily to include the new features in v0.8.0. Below are the attributes for dp.kinect that have not yet transitioned to the new documentation format.
+
+`distmeter:` distance measured in meters (millimeters = false)
+
+`waittime:` wait time in ms for frames of data from the Kinect runttime
+
+`elevation:` get/set the elevation of the Kinect; there are range and time limits imposed by design
+
+`flipx:` flip/negate the X axis for all data
+
+`floor:` list of 6 floats representing the floor clipping plane. Its values are affected by `@flip` and `@distmeter`. For compatibility with jit.openni, the first 3 are the X, Y, Z coordinates for a point on the plane and the second 3 are the I, J, K of a normal vector. These will be the same values as are output with the floor OSC message. Natively, the Kinect SDK describes the clipping plane as an equation. Given the floor output of 6 floats, you can derive the native SDK values:
+
+    Ax + By + Cz + D = 0
+    A = I value; negate if @flipx=1  
+    B = J value  
+    C = K value  
+    D = -Y value; in meters or mm by @distmeter
+
+`smoothing:` 5 floats representing your smoothing configuration, see detail at http://msdn.microsoft.com/en-us/library/jj131024
+
+`skeleton:` choice of skeleton output where 0=off, 1=joints, 2=joints + orientation
+
+`flooronbang:` cause the `@floor` values to be output via OSC on each bang
+
+`colormap:` choice of colormap to be output on the 2nd outlet where 0=off, 1=RGB, 2=RGB from YUV, 3=YUV
+
+`colormapres:` choice of resolution for colormap where 0=80x60, 1=320x240, 2=640x480, 3=1280x960. Not all resolutions are supported given Kinect hardware and colormap format.
+
+`depthmap:` choice of depthmap to be output on the 1st outlet where 0=off, 1=depth, 2=depth + player index
+
+`depthmapres:` choice of resolution for depthmap where 0=80x60, 1=320x240, 2=640x480. Not all resolutions are supported given Kinect hardware.
+
+`type:` choice for number format of depthmap matrix (long, float32, or float64)
+
+`depthonlyplayers:` filter the depthmap given identified players. Requires `@depthmap=2`
+
+`depthfov, colorfov:` depth or color camera field of view as a list of three floats: horizontal vertical diagonal
+
+`depthfocal, colorfocal:` depth or color camera focal length in pixels
+
+`irmap:` choice of infrared (ir) data to be output on the 3rd outlet where 0=off, 1=on
+
+`irmapres:` choice of resolution for ir matrix where 0=80x60, 1=320x240, 2=640x480. Not all resolutions are supported given Kinect hardware.
+
+`irtype:` choice for number format of infrared (ir) matrix output (char, long, float32, or float64). Choosing char results in a loss of precision.
+
+`playermap:` choice of playermap to be output on the 4th outlet
+
+`nearmode:` choice of enabling the Kinect's near mode support. Not all hardware supports this mode.
+
+`depthrange:` choice of 3 depth ranges: 0=standard, 1=overflow values, 2=extended/no limit
+
+`skeletonformat:` choice for the format of messages on the 5th outlet where 0=OSC, 1=max route friendly
+
+`posconfidence:` position confidence must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect. Therefore setting this attribute to 0.4 will generate the same results as setting it to 0.5.
+
+`verbose:` enables verbose error messages to be output in the Max window to aid in debugging
+
+`idkinect:` set this to be the USB id for the Kinect associated with the dp.kinect. You can retrieve a list of possible ids using the message `getusbidlist`
+
+`unique:` limit output of depth, color, ir, or playermap matricies where 0=always out a matrix on a bang, 1=only output unique matricies. If you set this value to be 1, it is possible for you to bang the object yet not always get matricies output.
+
+`sync:` synchronizes the depth, color, and skeleton frames to be within 1/60th of a second. If they are not within 1/60th of a second, the frames are discarded. If you set this value to be 1, it is possible for you to bang the object yet not always get matricies output.
+
+`orientformat:` choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, 3=4x4 rotation matrix in absolute coordinates
+
+`align:` choice of alignment of the color frame to the depth frame where 0=none, 1=color->depth, 2=depth->color (not that choice 2 is not yet implemented)
+
+`iremitter:` enables or disables the infrared emitter; only Kinect for Windows hardware supports this functionality
+
+`accel:` vector pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). Full details in the [Kinect documentation](http://msdn.microsoft.com/en-us/library/nuisensor.inuisensor.nuiaccelerometergetcurrentreading.aspx).
+
+`hardware:` identifies the model of Kinect hardware attached where 0=unknown, 1=Kinect for XBox, 2=Kinect for Windows
+`
