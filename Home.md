@@ -33,6 +33,7 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 * and more...
 
 ##Recent Changes##
+v0.8.2 changed order of soundinfo data available on its attribute and message on bang output
 v0.8.1 Enabled speech and soundsourceinfo to be used even when no visual data is being streamed.  
 v0.8.0 Major feature update. Many features previously private are not public. Wiki documentation is in progress  
 v0.7.0 attributes in the inspector are now categorized; general internal improvements  
