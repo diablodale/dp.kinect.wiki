@@ -24,6 +24,42 @@ dp.kinect supports a normal compliment of Max attributes plus the following. The
 
 `speech [off]` Enables speech recognition and, optionally, speech interference information. All speech recognition or interference information will be output on the OSC/skeleton outlet.
 
+### Physical
+
+`accel [0. -1. 0. 0.]` Vector (x, y, z, w) pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). The w value is always 0.0. Full details in the [Kinect documentation](http://msdn.microsoft.com/en-us/library/nuisensor.inuisensor.nuiaccelerometergetcurrentreading.aspx).
+
+`colorfocal [hardware dependent]` Color camera focal length in pixels.
+
+`colorfov [hardware dependent]` Color camera field of view in degrees as a list of three floats: horizontal, vertical, diagonal.
+
+`depthfocal [hardware dependent]` Depth camera focal length in pixels.
+
+`depthfov [hardware dependent]` Depth camera field of view in degrees as a list of three floats: horizontal, vertical, diagonal.
+
+`elevation [0]` Get or set the physical elevation angle of the Kinect; there are safety limits imposed by design. It is possible to set this elevation attribute to a value not possible to reach due to the motor and joint design. If you do so, then the Kinect motor will reach its limit and stop. If you then query this attribute, it will then provide the actual elevation the Kinect was able to reach.
+
+`floor [0. 0. 0. 0. 0. 0.]` List of 6 floats representing the floor clipping plane. Its values are affected by `@flip` and `@distmeter`. For compatibility with jit.openni, the first 3 describe the x, y, z coordinates for a point on the plane and the second 3 are the i, j, k of a vector normal to the plane. These same values are output with the floor OSC message. An example of usage is to send the x, y, z point coordinates to the `@position` attribute on a jit.anim.node and the i, j, k normal vector to the `@lookat` attribute on that same jit.anim.node.
+
+Natively, the Kinect SDK describes the clipping plane as an equation. Given the floor output of 6 floats, you can derive the native Kinect SDK values as follows:
+
+    Ax + By + Cz + D = 0
+    A = i value of the normal vector; negate if `@flipx = 1` 
+    B = j value of the normal vector 
+    C = k value of the normal vector 
+    D = -y value of the point on the plane; in meters or mm by `@distmeter`
+
+`gravrot [off]` Enable or disable rotation of the Kinect relative to gravity to be output as a message on every bang. The output is a message of 4 floats representing an angle of rotation in degrees around a vector (a, x, y, z). An example of usage is to set the `@rotate` attribute on a jit.anim.node to these values.
+
+`hardware [unknown]` Identifies the model of Kinect hardware attached where 0=unknown, 1=Kinect for XBox, 2=Kinect for Windows. This value is not always specific and may require the Kinect to be open and operating.
+
+`idkinect [unknown]` Identifies the USB id for the specific Kinect associated with this specific dp.kinect. This enables multiple Kinects to be used on a single Windows computer. You can retrieve a list of possible USB ids by sending the message `getusbidlist` to dp.kinect.
+
+`imageuntwist [off]` Needed degrees of rotation to rotate (re-orient) the depth, color, and ir maps so that pixels at the top are away from gravity and pixels at the bottom are towards gravity. An example of usage is to set the `@theta` attribute of jit.rota to this value (converted to radians) and then send the color image matrix from dp.kinect to jit.rota.
+
+`iremitter [on]` Enable or disable the infrared emitter on the Kinect sensor. The Kinect for Xbox v1.0 hardware does not support this functionality.
+
+`verbose [off]` Enable or disable verbose error and warning messages to be output in the Max window to aid debugging.
+
 ### Remaining Attributes
 The documentation is being updated daily to include the new features in v0.8.0. Below are the attributes for dp.kinect that have not yet transitioned to the new documentation format.
 
@@ -31,17 +67,7 @@ The documentation is being updated daily to include the new features in v0.8.0. 
 
 `waittime:` wait time in ms for frames of data from the Kinect runttime
 
-`elevation:` get/set the elevation of the Kinect; there are range and time limits imposed by design
-
 `flipx:` flip/negate the X axis for all data
-
-`floor:` list of 6 floats representing the floor clipping plane. Its values are affected by `@flip` and `@distmeter`. For compatibility with jit.openni, the first 3 are the X, Y, Z coordinates for a point on the plane and the second 3 are the I, J, K of a normal vector. These will be the same values as are output with the floor OSC message. Natively, the Kinect SDK describes the clipping plane as an equation. Given the floor output of 6 floats, you can derive the native SDK values:
-
-    Ax + By + Cz + D = 0
-    A = I value; negate if @flipx=1  
-    B = J value  
-    C = K value  
-    D = -Y value; in meters or mm by @distmeter
 
 `smoothing:` 5 floats representing your smoothing configuration, see detail at http://msdn.microsoft.com/en-us/library/jj131024
 
@@ -61,10 +87,6 @@ The documentation is being updated daily to include the new features in v0.8.0. 
 
 `depthonlyplayers:` filter the depthmap given identified players. Requires `@depthmap=2`
 
-`depthfov, colorfov:` depth or color camera field of view as a list of three floats: horizontal vertical diagonal
-
-`depthfocal, colorfocal:` depth or color camera focal length in pixels
-
 `irmap:` choice of infrared (ir) data to be output on the 3rd outlet where 0=off, 1=on
 
 `irmapres:` choice of resolution for ir matrix where 0=80x60, 1=320x240, 2=640x480. Not all resolutions are supported given Kinect hardware.
@@ -81,10 +103,6 @@ The documentation is being updated daily to include the new features in v0.8.0. 
 
 `posconfidence:` position confidence must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect. Therefore setting this attribute to 0.4 will generate the same results as setting it to 0.5.
 
-`verbose:` enables verbose error messages to be output in the Max window to aid in debugging
-
-`idkinect:` set this to be the USB id for the Kinect associated with the dp.kinect. You can retrieve a list of possible ids using the message `getusbidlist`
-
 `unique:` limit output of depth, color, ir, or playermap matricies where 0=always out a matrix on a bang, 1=only output unique matricies. If you set this value to be 1, it is possible for you to bang the object yet not always get matricies output.
 
 `sync:` synchronizes the depth, color, and skeleton frames to be within 1/60th of a second. If they are not within 1/60th of a second, the frames are discarded. If you set this value to be 1, it is possible for you to bang the object yet not always get matricies output.
@@ -92,10 +110,3 @@ The documentation is being updated daily to include the new features in v0.8.0. 
 `orientformat:` choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, 3=4x4 rotation matrix in absolute coordinates
 
 `align:` choice of alignment of the color frame to the depth frame where 0=none, 1=color->depth, 2=depth->color (not that choice 2 is not yet implemented)
-
-`iremitter:` enables or disables the infrared emitter; only Kinect for Windows hardware supports this functionality
-
-`accel:` vector pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). Full details in the [Kinect documentation](http://msdn.microsoft.com/en-us/library/nuisensor.inuisensor.nuiaccelerometergetcurrentreading.aspx).
-
-`hardware:` identifies the model of Kinect hardware attached where 0=unknown, 1=Kinect for XBox, 2=Kinect for Windows
-`
