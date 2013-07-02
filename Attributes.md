@@ -10,7 +10,7 @@ dp.kinect supports a normal compliment of Max attributes plus the following. The
 
 `silencevague [OS specific]` The number of milliseconds of silence to wait before completing a recognition. This attribute is used when the recognition is **ambiguous**. For example, in a grammar which has two sentences, "new game please" and "new game", an ambiguous recognition would be "new game." The value of this attribute must be greater than `silenceprecise`.
 
-`soundinfo [0. 0. 0.]` Three floats which represent the current information about sound the Kinect detects. In order it is: the sound location as degrees off the center axis, the energy of the sound 0.0->1.0, and the confidence of the sound location.
+`soundinfo [0. 0. 0.]` Three floats which represent the current information about sound the Kinect detects. In order it is: the energy of the sound 0.0->1.0, the sound location as degrees off the center axis, and the confidence of the sound location.
 
 `soundinfooutput [off]` Enables calculation and output of `soundinfo`. You can choose for it to be off, available only on the attribute, or on the attribute + sent out on the OSC/skeleton outlet. 
 
