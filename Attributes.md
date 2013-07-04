@@ -60,52 +60,58 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `verbose [off]` Enable or disable verbose error and warning messages to be output in the Max window to aid debugging.
 
+### Visual
+
+`colormap [off]` Choice of colormap to be output on the 2nd outlet where 0=off, 1=RGB, 2=RGB from YUV, and 3=YUV. Kinect v1 hardware does not have enough bandwidth to output color and IR data at the same time.
+
+`colormapres [640x480]:` Choice of resolution for colormap where 0=80x60, 1=320x240, 2=640x480, and 3=1280x960. Not all resolutions are supported given Kinect hardware capabilities and `@colormap` choice.
+
+`type [long]` choice of number format for depthmap matrix: long, float32, or float64.
+
+`depthmap [off]` Choice of depthmap to be output on the 1st outlet where 0=off, 1=depth, and 2=depth+player indices.
+
+`depthrange [standard]` Choice of depth ranges: 0=standard, 1=overflow values, and 2=extended/no limit. The Kinect SDK provides more information on [depth ranges](http://msdn.microsoft.com/en-us/library/hh973078.aspx#Depth_Ranges).
+
+`depthmapres [640x480]` Choice of resolution for the depthmap where 0=80x60, 1=320x240, and 2=640x480. Not all resolutions are supported given Kinect hardware capabilities.
+
+`flooronbang [off]` Choice on/off to output the `@floor` attribute values via OSC/route on the 4th outlet for every bang. More efficient than querying the attribute if you need the data on every bang.
+
+`irtype [long]` Choice of the number format for the infrared (IR) matrix output. Available options are char, long, float32, or float64. Choosing char results in a loss of precision.
+
+`irmap [off]` Choice on/off of infrared (IR) matrix data to be output on the 3rd outlet. Kinect v1 hardware does not have enough bandwidth to output color and IR data at the same time.
+
+`irmapres [640x480]` Choice of resolution for the IR matrix where 0=80x60, 1=320x240, and 2=640x480. Not all resolutions are supported given Kinect hardware.
+
+`nearmode [off]` Choice on/off to enable the Kinect's [near mode support](http://msdn.microsoft.com/en-us/library/hh973078.aspx#Depth_Ranges). It enables tracking users as close to the sensor as 0.4 meters while also reducing the maximum to 3 meters. Not all Kinect hardware supports this mode.
+
+`playermap [off]` Choice on/off of playermap matrix data to be output on the 4th outlet. `@depthmap` must be 2=depth+indices to output this matrix.
+
+`seated [off]` Choice on/off of the skeleton tracking optimization for [seated people](http://msdn.microsoft.com/en-us/library/hh973077.aspx).
+
+`skeleton [off]` Choice of skeleton tracking output via OSC/route on the 5th outlet where 0=off, 1=joints, and 2=joints + orientation of joints.
+
+`sync [off]` Choice on/off to enable synchronization of the depth, color, IR, and skeleton frames to be within 1/60th of a second. If they are not within 1/60th of a second, the frames are discarded. Therefore, if you set this value to be on (1), it is possible for you to bang the object yet not have matrices output.
+
+`unique [off]` Choice on/off to limit output of depth, color, IR, or playermap matrices to be 0=always output on a bang or 1=only output when unique. Therefore, if you set this value to be on (1), it is possible for you to bang the object yet not have matrices output. This is **much** more efficient than using a jit.change object.
+
+`waittime [100]` The number of milliseconds to wait for frames of data from the Kinect hardware. The default value is likely the best.
+
 ### Remaining Attributes
 The documentation is being updated daily to include the new features in v0.8.0. Below are the attributes for dp.kinect that have not yet transitioned to the new documentation format.
 
 `distmeter:` distance measured in meters (millimeters = false)
 
-`waittime:` wait time in ms for frames of data from the Kinect runttime
-
 `flipx:` flip/negate the X axis for all data
 
 `smoothing:` 5 floats representing your smoothing configuration, see detail at http://msdn.microsoft.com/en-us/library/jj131024
 
-`skeleton:` choice of skeleton output where 0=off, 1=joints, 2=joints + orientation
-
-`flooronbang:` cause the `@floor` values to be output via OSC on each bang
-
-`colormap:` choice of colormap to be output on the 2nd outlet where 0=off, 1=RGB, 2=RGB from YUV, 3=YUV
-
-`colormapres:` choice of resolution for colormap where 0=80x60, 1=320x240, 2=640x480, 3=1280x960. Not all resolutions are supported given Kinect hardware and colormap format.
-
-`depthmap:` choice of depthmap to be output on the 1st outlet where 0=off, 1=depth, 2=depth + player index
-
-`depthmapres:` choice of resolution for depthmap where 0=80x60, 1=320x240, 2=640x480. Not all resolutions are supported given Kinect hardware.
-
-`type:` choice for number format of depthmap matrix (long, float32, or float64)
-
 `depthonlyplayers:` filter the depthmap given identified players. Requires `@depthmap=2`
-
-`irmap:` choice of infrared (ir) data to be output on the 3rd outlet where 0=off, 1=on
-
-`irmapres:` choice of resolution for ir matrix where 0=80x60, 1=320x240, 2=640x480. Not all resolutions are supported given Kinect hardware.
-
-`irtype:` choice for number format of infrared (ir) matrix output (char, long, float32, or float64). Choosing char results in a loss of precision.
-
-`playermap:` choice of playermap to be output on the 4th outlet
-
-`nearmode:` choice of enabling the Kinect's near mode support. Not all hardware supports this mode.
-
-`depthrange:` choice of 3 depth ranges: 0=standard, 1=overflow values, 2=extended/no limit
 
 `skeletonformat:` choice for the format of messages on the 5th outlet where 0=OSC, 1=max route friendly
 
 `posconfidence:` position confidence must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect. Therefore setting this attribute to 0.4 will generate the same results as setting it to 0.5.
 
-`unique:` limit output of depth, color, ir, or playermap matricies where 0=always out a matrix on a bang, 1=only output unique matricies. If you set this value to be 1, it is possible for you to bang the object yet not always get matricies output.
 
-`sync:` synchronizes the depth, color, and skeleton frames to be within 1/60th of a second. If they are not within 1/60th of a second, the frames are discarded. If you set this value to be 1, it is possible for you to bang the object yet not always get matricies output.
 
 `orientformat:` choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, 3=4x4 rotation matrix in absolute coordinates
 
