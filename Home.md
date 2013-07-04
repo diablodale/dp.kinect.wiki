@@ -63,7 +63,7 @@ v0.6.4 Added infrared output
 This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
 
 ##Attributes#
-Attributes are [now on their own page](Attributes).
+Attributes are [now on their own page](wiki/Attributes).
 
 ##User, Skeleton, Joints, Sound Info, and Speech Recognition Data#
-All data of this nature is now [documented on its own page](User,-Skeleton,-Joint,-Sound-Info,-and-Speech-Recognition-Data).
+All data of this nature is now [documented on its own page](wiki/User,-Skeleton,-Joint,-Sound-Info,-and-Speech-Recognition-Data).
