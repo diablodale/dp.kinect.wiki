@@ -96,23 +96,26 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `waittime [100]` The number of milliseconds to wait for frames of data from the Kinect hardware. The default value is likely the best.
 
-### Remaining Attributes
-The documentation is being updated daily to include the new features in v0.8.0. Below are the attributes for dp.kinect that have not yet transitioned to the new documentation format.
+### Visual Adjustment
 
-`distmeter:` distance measured in meters (millimeters = false)
+`align [off]` Choice of alignment for the color frame to the depth frame where 0=none and 1=color aligned to the depth frame.
 
-`flipx:` flip/negate the X axis for all data
+`depthonlyplayers [off]` Choice on/off to enable filtering of the depthmap matrix data to only represent those depth pixels associated with tracked people. Requires `@depthmap=2 (depth+player indices)`
 
-`smoothing:` 5 floats representing your smoothing configuration, see detail at http://msdn.microsoft.com/en-us/library/jj131024
+`distmeter [on]` Choice on/off for all distance measurements to be in 0=millimeters or 1=meters.
 
-`depthonlyplayers:` filter the depthmap given identified players. Requires `@depthmap=2`
+`flipx [off]` Choice on/off to enable flipping/negating the X axis values for all data output.
 
-`skeletonformat:` choice for the format of messages on the 5th outlet where 0=OSC, 1=max route friendly
+`gravsmooth [0.05]` A value from 0.0 to 1.0 which adjusts the amount of smoothing applied to gravity values. This attribute most visibly affects the responsiveness/smoothness of `@rotatemethod=2 (gravity)`.
 
-`posconfidence:` position confidence must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect. Therefore setting this attribute to 0.4 will generate the same results as setting it to 0.5.
+`posconfidence [0.5]` Sets the confidence filter for skeleton positions. The confidence of a skeleton position must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect hardware. Therefore, the default allows only values of normal and high confidence.
 
+`rotatemethod [off]` Choice of the adjustment applied to all data output based on the physical rotation of the Kinect. It can be 0=off, 1=simple elevation, or 2=gravity by multiple axes.
 
+`orientformat [quaternion hierarchical]` Choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, and 3=4x4 rotation matrix in absolute coordinates. You must set `@skeleton=2(joints+orientation)` to receive the orientation data in your chosen format.
 
-`orientformat:` choice of skeleton joint orientation format/coordinates where 0=quaternion in hierarchical coordinates, 1=quaternion in absolute coordinates, 2=4x4 rotation matrix in hierarchical coordinates, 3=4x4 rotation matrix in absolute coordinates
+`skeletonformat [OSC]` Choice for the format of messages output on the 5th outlet where 0=OSC and 1=max route friendly.
 
-`align:` choice of alignment of the color frame to the depth frame where 0=none, 1=color->depth, 2=depth->color (not that choice 2 is not yet implemented)
+`smoothing [0.5 0.5 0.5 0.05 0.04]` Five floats representing your choice of smoothing for skeleton data. The default is tuned for gesture recognition in games (some smoothing, little latency, and only filters out small jitters). These values **may not** be best for your needs. Please [read the detail Microsoft provides](http://msdn.microsoft.com/en-us/library/jj131024) which includes other suggested values for specific scenarios.
+
+`translate [0. 0. 0.]` Represents the x, y, z, coordinate translation of the Kinect from the origin. The relationship to this origin is used to adjust all data output by the Kinect.
