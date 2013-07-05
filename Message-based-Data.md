@@ -80,7 +80,9 @@ Examples:
     ----------------------------------------------------------------------------  
     /floor 0.0 -925.7 0.0 0.12 0.97 0.047   floor 0.0 -925.7 0.0 0.12 0.97 0.047
 
-It is not necessary to enable `@flooronbang` to get this data in a message. This same floor data is available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
+An example of using this data is to position a jit.gl.gridshape plane using a jit.anim.node. Connect the node to the gridshape. Then set the `@position` of the node to be the `x, y, z` values and the `@lookat` of the node to be the `i, j, k` values.
+
+It is not necessary to enable `@flooronbang` to get this floor data in a message. These same values are available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
 
 ###Skeleton Joint Data#
 Skeleton joint data is generated when `@skeleton` is enabled and orientation can be optionally enabled with @skeleton=2. The x, y, z are real-world coordinates relative to the Kinect are output is influenced by `@distmeter` and `@flipx`. More info about joint positions is available at http://msdn.microsoft.com/en-us/library/hh973074.aspx
