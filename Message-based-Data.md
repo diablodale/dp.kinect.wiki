@@ -1,5 +1,3 @@
-The new features of the v0.8 versions of dp.kinect are still being documented here. Please refer to the demo patcher included with dp.kinect until this webpage is updated.
-
 A large amount of data is output on the 5th outlet with messages. The format is determined by the value of the`@skeletonformat` attribute which chooses between an OSC format or a native Max route-friendly format. For example:
 
     OSC                         Max route
