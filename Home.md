@@ -65,7 +65,7 @@ v0.6.4 Added infrared output
 
 This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
 
-###Special Dumpout messages#
+###Special Dumpout Messages#
 Some messages are automatically generated and output simultaneously from the dumpout outlets of all dp.kinects created in Max.
 
 `newkinect` Indicates that a new Kinect was plugged into the computer. It will be followed by two symbols. The first symbol is the USB ID for the new Kinect plugged in. The second symbol is a pseudo-unique identifier for the Kinect hardware and should not be used. This is an example message received after a Kinect was plugged into a computer:
@@ -78,7 +78,7 @@ Some messages are automatically generated and output simultaneously from the dum
 
 
 ###Attributes#
-Attributes are [now on their own page](wiki/Attributes).
+Attributes are now [documented on their own page](wiki/Attributes).
 
-###User Position, Skeleton Joints, Sound Info, Speech Recognition, and Other Message-Based Data#
-All data of this nature is now [documented on its own page](wiki/Message-based-Data).
+###Skeleton Position, Joints, Sound Info, Speech Recognition, and Other Message-Based Data#
+User position, skeleton joints, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
