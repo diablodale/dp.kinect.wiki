@@ -18,19 +18,16 @@ dp.kinect icensing terms are available at http://hidale.com/dp-kinect/. Microsof
 ##Major Features#
 * **_Beta v0.8 was just released!_** The documentation for the new features is still being written. Until it is complete, explore the new demo patcher and the descriptions in the inspector.
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
-* User/player identification as related to the depth sensor output (playermap)
-* User events (e.g. user seen, user lost, etc.)
-* Skeleton joints with orientations, center of mass, floor with all in meters or mm
-* User events, center of mass, and skeleton joints in an native OSC format or max route friendly format
-* Near mode, IR emitter control supported on Kinect for Windows sensors
+* User/player identification, location, and occlusion
+* Skeleton joint tracking with orientations
+* Speech recognition and sound position location
+* Data available in native Max route format or OSC
 * Multiple Kinects supported simultaneously
-* Attributes to filter data based on confidence in the data
-* Smoothing of skeleton data is configurable
-* Camera field of view values, alignment, synchronization of depth/image
-* Accelerometer readings, tilt values, motor control
+* Near mode, seated mode, and IR emitter control supported on Kinect for Windows sensors
+* Data filtering, smoothing, rotation to gravity, synchronization
+* Accelerometer readings and tilt motor control
 * Two levels of error messages to aid in debugging
 * Output is very compatible with the output of jit.openni to aid in migration
-* and more...
 
 ##Recent Changes##
 v0.8.2 changed order of soundinfo data available on its attribute and message on bang output
@@ -44,8 +41,8 @@ v0.6.5 fixed some backwards compatibility bugs
 v0.6.4 Added infrared output
 
 ##Known Issues or Limitations#
-* joint orientation/rotation is different than in jit.openni and is discussed below
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
+* Optional joint orientation data is different than in jit.openni
 
 ##Max message support#
 `bang` the Kinect runtime to be queried for any updated data with optional waiting/blocking. After this, matrices, user events, user center of mass, and user skeletons are output from the outlets as configured using the dp.kinect configuration attributes.
