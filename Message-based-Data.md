@@ -59,27 +59,28 @@ Examples:
     -----------------------------------------------------------------------------
     /user/2 42.1323 -100.8237 1984.348 0      user 2 42.1323 -100.8237 1984.348 0
 
-###Scene Floor Data#
-Scene floor identification is generated when `@skeleton` is enabled. Once a floor is identified, you will begin receiving floor messages if `@flooronbang` is enabled. The floor values will stabilize over time. The values are influences by `@distmeters` and `@flipx`.
+###Floor#
+Floor identification occurs when `@skeleton` is enabled and the values stabilize over time. Once the floor is identified by the Kinect, you will begin receiving floor messages if `@flooronbang` is enabled. The floor values are influenced by the `@distmeters` and `@flipx` attributes.
 
-Remember that this same floor data is available in the `@floor` attribute and can be queried using standard Max messages like "getfloor". If this message is sent, its results will be output via dumpout outlet. 
+    OSC                     Max route  
+    -----------------------------------------  
+    /floor x y z i j k      floor x y z i j k
 
-    Examples of output given value of @skeletonformat:
-    native OSC                 max route  
-    ------------------------------------------------  
-    /floor x y z i j k      floor x y z i j k     /floor x y z xn yn zn
-
-* `x, y, z` are float32 and are coordinates for a point on the place
-* `i, j, k` are float32 and are of a vector normal to the plane
+* `x, y, z` are floating point numbers and are coordinates for a point on the plane
+* `i, j, k` are floating point numbers and are of a vector normal to the plane
 * Natively, the Kinect SDK describes the clipping plane as the equation Ax + By + Cz + D = 0. Given the floor output of 6 floats, you can derive the native values:  
 A = the i value given your choice of `@flipx`  
 B = the j value  
 C = the k value  
 D = negative of y value in meters or mm
 
-Example native OSC output:
+Examples:
 
-    /floor 0.0 -925.784 0.0 0.128 0.9721 0.0472
+    OSC                                     Max route  
+    ----------------------------------------------------------------------------  
+    /floor 0.0 -925.7 0.0 0.12 0.97 0.047   floor 0.0 -925.7 0.0 0.12 0.97 0.047
+
+It is not necessary to enable `@flooronbang` to get this data in a message. This same floor data is available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
 
 ###Skeleton Joint Data#
 Skeleton joint data is generated when `@skeleton` is enabled and orientation can be optionally enabled with @skeleton=2. The x, y, z are real-world coordinates relative to the Kinect are output is influenced by `@distmeter` and `@flipx`. More info about joint positions is available at http://msdn.microsoft.com/en-us/library/hh973074.aspx
