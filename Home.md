@@ -62,5 +62,5 @@ This object also supports the normal compliment of Max/Jitter messages to set/qu
 ##Attributes#
 Attributes are [now on their own page](wiki/Attributes).
 
-##User, Skeleton, Joints, Sound Info, and Speech Recognition Data#
-All data of this nature is now [documented on its own page](wiki/User,-Skeleton,-Joint,-Sound-Info,-and-Speech-Recognition-Data).
+##User Position, Skeleton Joints, Sound Info, and Speech Recognition Data#
+All data of this nature is now [documented on its own page](wiki/Message-based-Data).
