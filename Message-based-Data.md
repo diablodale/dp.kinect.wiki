@@ -59,32 +59,7 @@ Examples:
     -----------------------------------------------------------------------------
     /user/2 42.1323 -100.8237 1984.348 0      user 2 42.1323 -100.8237 1984.348 0
 
-###Floor#
-Floor identification occurs when `@skeleton` is enabled and the values stabilize over time. Once the floor is identified by the Kinect, you will begin receiving floor messages if `@flooronbang` is enabled. The floor values are influenced by the `@distmeters` and `@flipx` attributes.
-
-    OSC                     Max route  
-    -----------------------------------------  
-    /floor x y z i j k      floor x y z i j k
-
-* `x, y, z` are floating point numbers and are coordinates for a point on the plane
-* `i, j, k` are floating point numbers and are of a vector normal to the plane
-* Natively, the Kinect SDK describes the clipping plane as the equation Ax + By + Cz + D = 0. Given the floor output of 6 floats, you can derive the native values:  
-A = the i value given your choice of `@flipx`  
-B = the j value  
-C = the k value  
-D = negative of y value in meters or mm
-
-Examples:
-
-    OSC                                     Max route  
-    ----------------------------------------------------------------------------  
-    /floor 0.0 -925.7 0.0 0.12 0.97 0.047   floor 0.0 -925.7 0.0 0.12 0.97 0.047
-
-An example of using this data is to position a jit.gl.gridshape plane using a jit.anim.node. Connect the node to the gridshape. Then set the `@position` of the node to be the `x, y, z` values and the `@lookat` of the node to be the `i, j, k` values.
-
-It is not necessary to enable `@flooronbang` to get this floor data in a message. These same values are available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
-
-###Skeleton Joint Data#
+###Skeleton Joints#
 Skeleton joint data is generated when `@skeleton` is enabled and orientation can be optionally enabled with @skeleton=2. The x, y, z are real-world coordinates relative to the Kinect are output is influenced by `@distmeter` and `@flipx`. More info about joint positions is available at http://msdn.microsoft.com/en-us/library/hh973074.aspx
 
 The optional orientation data can be output in four formats/coordinate spaces as controlled by `@orientformat`. The output format and values of the orientation data are different than with jit.openni. You will need to account for this in your patch logic/math.
@@ -130,3 +105,45 @@ Example native OSC output `@skeletonformat=0 @distmeter=1` for a joint:
 Example native OSC output `@skeletonformat=0 @distmeter=1 @orientformat=0` for a joint + orientation data:
 
     /skel/2/r_shoulder 0.21264 -0.229271 0.953592 1.0 0.586775 0.469815 0.567755 -0.335593
+
+###Floor#
+Floor identification occurs when `@skeleton` is enabled and the values stabilize over time. Once the floor is identified by the Kinect, you will begin receiving floor messages if `@flooronbang` is enabled. The floor values are influenced by the `@distmeters` and `@flipx` attributes.
+
+    OSC                     Max route  
+    -----------------------------------------  
+    /floor x y z i j k      floor x y z i j k
+
+* `x, y, z` are floating point numbers and are coordinates for a point on the plane
+* `i, j, k` are floating point numbers and are of a vector normal to the plane
+* Natively, the Kinect SDK describes the clipping plane as the equation Ax + By + Cz + D = 0. Given the floor output of 6 floats, you can derive the native values:  
+A = the i value given your choice of `@flipx`  
+B = the j value  
+C = the k value  
+D = negative of y value in meters or mm
+
+Examples:
+
+    OSC                                     Max route  
+    ----------------------------------------------------------------------------  
+    /floor 0.0 -925.7 0.0 0.12 0.97 0.047   floor 0.0 -925.7 0.0 0.12 0.97 0.047
+
+An example of using this data is to position a jit.gl.gridshape plane using a jit.anim.node. Connect the node to the gridshape. Then set the `@position` of the node to be the `x, y, z` values and the `@lookat` of the node to be the `i, j, k` values.
+
+It is not necessary to enable `@flooronbang` to get this floor data in a message. These same values are available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
+
+###Sound Information#
+Information about the sound heard by the Kinect's array microphone occurs by enabling `@soundinfooutput` to one of its two active values. If set to `2 = on bang + attribute`, then the data is output as a message on every bang.
+
+    OSC                             Max route
+    -----------------------------------------------------------
+    /soundinfo energy angle conf    soundinfo energy angle conf
+
+* `energy` is a floating point number from [0.0 - 1.0] representing the energy/loudness of the current sound heard
+* `angle` is a floating point number representing the estimated horizontal angle (in degrees) to the sound heard in camera coordinates, where the x- and z-axes define the horizontal plane. The angle is relative to the z-axis, which is perpendicular to the Kinect sensor.
+* `conf` is a floating point number representing the confidence value of the estimated angle. The value is in the range [0.0 - 1.0], with 1.0 indicating the highest confidence.
+
+Examples:
+
+    OSC                          Max route  
+    -----------------------------------------------------  
+    /soundinfo 0.673 25.0 0.8    soundinfo 0.673 25.0 0.8
