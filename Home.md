@@ -80,5 +80,8 @@ Some messages are automatically generated and output simultaneously from the dum
 ###Attributes#
 Attributes are now [documented on their own page](wiki/Attributes).
 
-###Skeleton Position, Joints, Sound Info, Speech Recognition, and Other Message-Based Data#
+###Depth, Color, IR, Playermap, Point Cloud#
+Depthmap, color image, infrared image, playermap, and point cloud data (all matrix-based) are now [documented on their own page](wiki/Matrix-Based-Data).
+
+###Skeleton Position, Joints, Sound Info, Speech Recognition, and Other Data#
 User position, skeleton joints, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
