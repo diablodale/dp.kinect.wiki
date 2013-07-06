@@ -29,8 +29,9 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
-v0.8.2 changed order of soundinfo data available on its attribute and message on bang output
-v0.8.1 Enabled speech and soundsourceinfo to be used even when no visual data is being streamed.  
+v0.8.3 improved accuracy of the floor identification data  
+v0.8.2 changed order of soundinfo data available on its attribute and message on bang output  
+v0.8.1 Enabled speech and soundsourceinfo to be used even when no visual data is being streamed  
 v0.8.0 Major feature update. Many features previously private are not public. Wiki documentation is in progress  
 v0.7.0 attributes in the inspector are now categorized; general internal improvements  
 v0.6.9 fix for Max 5.x compatibility issue found in v0.6.7  
