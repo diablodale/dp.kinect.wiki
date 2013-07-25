@@ -9,7 +9,7 @@ The output of the external should be equivalent to jit.openni. The attributes ha
 * Cycling74 Max/MSP/Jitter 6.x or newer. Max 5.1.9 has only been casually tested http://cycling74.com/downloads/
 * Microsoft Kinect Runtime or SDK v1.5 or newer  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
 * dp.kinect itself from http://hidale.com/dp-kinect/#download
-* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2010 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=5555
+* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=30679
 
 dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microsoft enforces some of their licensing terms via Kinect hardware/software which exposes different functionality. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
@@ -29,6 +29,7 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
+v0.8.4 internal changes only  
 v0.8.3 improved accuracy of the floor identification data  
 v0.8.2 changed order of soundinfo data available on its attribute and message on bang output  
 v0.8.1 Enabled speech and soundsourceinfo to be used even when no visual data is being streamed  
@@ -36,9 +37,6 @@ v0.8.0 Major feature update. Many features previously private are not public. Wi
 v0.7.0 attributes in the inspector are now categorized; general internal improvements  
 v0.6.9 fix for Max 5.x compatibility issue found in v0.6.7  
 v0.6.7 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
-v0.6.6 internal updates and optimizations  
-v0.6.5 fixed some backwards compatibility bugs  
-v0.6.4 Added infrared output
 
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
