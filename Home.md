@@ -6,8 +6,8 @@ The output of the external should be equivalent to jit.openni. The attributes ha
 
 ###Setup#
 * Windows 7 or Windows 8
-* Cycling74 Max/MSP/Jitter 6.x or newer. Max 5.1.9 has only been casually tested http://cycling74.com/downloads/
-* Microsoft Kinect Runtime or SDK v1.5 or newer  http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx
+* [Cycling74 Max 6.x](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
+* [Kinect Runtime v1.7](http://www.microsoft.com/en-us/download/details.aspx?id=36997). If you are developing new Kinect software, install instead the [Microsoft Kinect SDK v1.7](http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx). Older Runtime and SDK versions 1.5.2 and 1.6 have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
 * dp.kinect itself from http://hidale.com/dp-kinect/#download
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=30679
 
