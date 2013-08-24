@@ -6,9 +6,10 @@ The output of the external should be equivalent to jit.openni. The attributes ha
 
 ###Setup#
 * Windows 7 or Windows 8
-* [Cycling74 Max 6.x](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
-* [Kinect Runtime v1.7](http://www.microsoft.com/en-us/download/details.aspx?id=36997). If you are developing new Kinect software, install instead the [Microsoft Kinect SDK v1.7](http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx). Older Runtime and SDK versions 1.5.2 and 1.6 have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
-* dp.kinect itself from http://hidale.com/dp-kinect/#download
+* Install [Cycling74 Max 6.x](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
+* Install [Kinect Runtime v1.7](http://www.microsoft.com/en-us/download/details.aspx?id=36997). If you are developing new Kinect software, install instead the [Microsoft Kinect SDK v1.7](http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx). Older Runtime and SDK versions 1.5.2 and 1.6 have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
+* Download the dp.kinect archive from http://hidale.com/dp-kinect/#download. Open the archive.
+* Place dpkinect.mxe and FaceTrackLib.dll from the archive into a common directory. FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=30679
 
 dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microsoft enforces some of their licensing terms via Kinect hardware/software which exposes different functionality. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
@@ -19,6 +20,7 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
 * User/player identification, location, and occlusion
 * Skeleton joint tracking with orientations
+* Face tracking
 * Speech recognition and sound position location
 * Data available in native Max route format or OSC
 * Multiple Kinects supported simultaneously
@@ -29,6 +31,7 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
+v0.8.5 new facetracking feature  
 v0.8.4 internal changes only  
 v0.8.3 improved accuracy of the floor identification data  
 v0.8.2 changed order of soundinfo data available on its attribute and message on bang output  
@@ -81,5 +84,5 @@ Attributes are now [documented on their own page](wiki/Attributes).
 ###Depth, Color, IR, Playermap, Point Cloud#
 Depthmap, color image, infrared image, playermap, and point cloud data (all matrix-based) are now [documented on their own page](wiki/Matrix-Based-Data).
 
-###Skeleton Position, Joints, Sound Info, Speech Recognition, and Other Data#
-User position, skeleton joints, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
+###Skeleton Position, Joints, Face tracking, Sound Info, Speech Recognition, and Other Data#
+User position, skeleton joints, face tracking, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
