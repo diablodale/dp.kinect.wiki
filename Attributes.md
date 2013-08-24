@@ -24,6 +24,9 @@ dp.kinect supports a normal compliment of Max attributes plus the following. The
 
 `speech [off]` Enables speech recognition and, optionally, speech interference information. All speech recognition or interference information will be output on the OSC/skeleton outlet.
 
+###Face Tracking
+The face tracking features are in the process of being documented. See the demo patcher included in the dp.kinect download for example usage.
+
 ### Physical
 
 `accel [0. -1. 0. 0.]` Vector (x, y, z, w) pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). The w value is always 0.0. Full details in the [Kinect documentation](http://msdn.microsoft.com/en-us/library/nuisensor.inuisensor.nuiaccelerometergetcurrentreading.aspx).
