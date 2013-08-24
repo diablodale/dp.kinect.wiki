@@ -129,6 +129,9 @@ An example of using this data is to position a jit.gl.gridshape plane using a ji
 
 It is not necessary to enable `@flooronbang` to get this floor data in a message. These same values are available from the `@floor` attribute. It can be queried using the standard Max mechanism of prepending "get" on the attribute, `getfloor`, and sending that message to the 1st inlet. Its result will be output via the dumpout outlet. 
 
+###Face Tracking#
+The face tracking features are in the process of being documented. See the demo patcher included in the dp.kinect download for example usage.
+
 ###Sound Information#
 Information about the sound heard by the Kinect's array microphone occurs by enabling `@soundinfooutput` to one of its two active values. If set to `2 = on bang + attribute`, then the data is output as a message on every bang.
 
