@@ -31,7 +31,7 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
-v0.8.5 new facetracking feature  
+v0.8.5 new face tracking feature; better scaling across multiple CPU cores for all features by using multiple worker threads  
 v0.8.4 internal changes only  
 v0.8.3 improved accuracy of the floor identification data  
 v0.8.2 changed order of soundinfo data available on its attribute and message on bang output  
