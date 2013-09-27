@@ -26,13 +26,14 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Speech recognition and sound position location
 * Data available in native Max route format or OSC
 * Multiple Kinects supported simultaneously
-* Near mode, seated mode, and IR emitter control supported on Kinect for Windows sensors
+* Near mode, seated mode, IR emitter, and color camera control supported on Kinect for Windows sensors
 * Data filtering, smoothing, rotation to gravity, synchronization
 * Accelerometer readings and tilt motor control
 * Two levels of error messages to aid in debugging
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
+v0.8.6 Detailed color camera control on Kinect for Windows sensors, new registration mechanism
 v0.8.5 new face tracking feature; better scaling across multiple CPU cores for all features by using multiple worker threads  
 v0.8.4 internal changes only  
 v0.8.3 improved accuracy of the floor identification data  
