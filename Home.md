@@ -1,12 +1,12 @@
 Documentation for dp.kinect is available below, in the descriptive information readily available in the Max inspector for dp.kinect, or implied with the usage examples in the included demo patcher.
 
-dp.kinect within the Beta period has a limited lifespan; typically 4 weeks from the release date. The intention is to encourage frequent updating and feedback during the Beta period.
+dp.kinect within the Beta period has a limited registration lifespan; typically 4 weeks from the release date. The intention is to encourage frequent updating and feedback during the Beta period.
 
 The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below may be known or unknown. I request you look at the closed and issues at  https://github.com/diablodale/dp.kinect/issues and open a new issue as needed.
 
 ###Setup#
 * Windows 7 or Windows 8
-* Install [Cycling74 Max 6.x](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
+* Install [Cycling74 Max 6.x (32-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
 * Install [Kinect Runtime v1.7](http://www.microsoft.com/en-us/download/details.aspx?id=36997). If you are developing new Kinect software, install instead the [Microsoft Kinect SDK v1.7](http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx). Older Runtime and SDK versions 1.5.2 and 1.6 have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
 * Download the dp.kinect archive from http://hidale.com/dp-kinect/#download. Open the archive.
 * Place dpkinect.mxe and FaceTrackLib.dll from the archive into a common directory.
@@ -48,6 +48,7 @@ v0.6.7 additional IR output number formats; fixed obscure YUV color bug; updates
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
 * Optional joint orientation data is different than in jit.openni
+* Only supports 32-bit Max at this time
 
 ###Input Message Support#
 `bang` Causes the Kinect to be queried for any updated data with optional waiting/blocking. After this, matrices and message-based data are output from the outlets as configured using the [attributes](wiki/Attributes).
