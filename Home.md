@@ -11,7 +11,7 @@ The output of the external should be equivalent to jit.openni. The attributes ha
 * Download the dp.kinect archive from http://hidale.com/dp-kinect/#download. Open the archive.
 * Place dpkinect.mxe and FaceTrackLib.dll from the archive into a common directory.
 * FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/dp-kinect/#download.
-* **_NEW!!_** Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpregkey registration key when prompted. No data is sent or received from the Internet during this registration.
+* **_NEW!!_** Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key when prompted. No data is sent or received from the Internet during this registration.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=30679
 
 dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microsoft enforces some of their licensing terms via Kinect hardware/software which exposes different functionality. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
