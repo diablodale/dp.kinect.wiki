@@ -1,18 +1,18 @@
 Documentation for dp.kinect is available below, in the descriptive information readily available in the Max inspector for dp.kinect, or implied with the usage examples in the included demo patcher.
 
-dp.kinect within the Beta period has a limited registration lifespan; typically 4 weeks from the release date. The intention is to encourage frequent updating and feedback during the Beta period.
+dp.kinect within the Beta period has a limited registration lifespan; typically 2-4 weeks from the release date. The intention is to encourage frequent updating and feedback during the Beta period.
 
 The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below may be known or unknown. I request you look at the closed and issues at  https://github.com/diablodale/dp.kinect/issues and open a new issue as needed.
 
 ###Setup#
 * Windows 7 or Windows 8
-* Install [Cycling74 Max 6.x (32-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
+* Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
 * Install [Kinect Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). If you are developing new Kinect software, install instead the [Microsoft Kinect SDK v1.7 or higher](http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx). Older Runtime and SDK versions 1.5.2 and 1.6 have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
 * Download the dp.kinect archive from http://hidale.com/dp-kinect/#download. Open the archive.
-* Place dpkinect.mxe and FaceTrackLib.dll from the archive into a common directory.
+* Place all files from the distribution archive into a common directory.
 * FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/dp-kinect/#download.
-* **_NEW!!_** Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key when prompted. No data is sent or received from the Internet during this registration.
-* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download the needed package at http://www.microsoft.com/en-us/download/details.aspx?id=30679
+* **_NEW!!_** Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key distributed with the archive. No data is sent or received from the Internet during this registration.
+* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 
 dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microsoft enforces some of their licensing terms via Kinect hardware/software which exposes different functionality. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
@@ -33,17 +33,19 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
-v0.8.7 Added automated registration and unregistration. Good for automated installation/setup.  
-v0.8.6 Detailed color camera control on Kinect for Windows sensors, new registration mechanism  
-v0.8.5 new face tracking feature; better scaling across multiple CPU cores for all features by using multiple worker threads  
-v0.8.4 internal changes only  
-v0.8.3 improved accuracy of the floor identification data  
-v0.8.2 changed order of soundinfo data available on its attribute and message on bang output  
-v0.8.1 Enabled speech and soundsourceinfo to be used even when no visual data is being streamed  
-v0.8.0 Major feature update. Many features previously private are not public. Wiki documentation is in progress  
-v0.7.0 attributes in the inspector are now categorized; general internal improvements  
-v0.6.9 fix for Max 5.x compatibility issue found in v0.6.7  
-v0.6.7 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
+v0.89  First public release with 64-bit support  
+v0.88  Internal changes  
+v0.87 Added automated registration and unregistration. Good for automated installation/setup  
+v0.86 Detailed color camera control on Kinect for Windows sensors, new registration mechanism  
+v0.85 new face tracking feature; better scaling across multiple CPU cores for all features by using multiple worker threads  
+v0.84 internal changes only  
+v0.83 improved accuracy of the floor identification data  
+v0.82 changed order of soundinfo data available on its attribute and message on bang output  
+v0.81 Enabled speech and soundsourceinfo to be used even when no visual data is being streamed  
+v0.80 Major feature update. Many features previously private are not public. Wiki documentation is in progress  
+v0.70 attributes in the inspector are now categorized; general internal improvements  
+v0.69 fix for Max 5.x compatibility issue found in v0.6.7  
+v0.67 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
 
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
