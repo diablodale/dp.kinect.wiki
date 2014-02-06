@@ -51,13 +51,13 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
     C = k value of the normal vector 
     D = -y value of the point on the plane; in meters or mm by `@distmeter`
 
-`gravrot [off]` Enable or disable rotation of the Kinect relative to gravity to be output as a message on every bang. The output is a message of 4 floats representing an angle of rotation in degrees around a vector (a, x, y, z). An example of usage is to set the `@rotate` attribute on a jit.anim.node to these values.
+`gravrot [off]` Enable or disable rotation of the Kinect relative to gravity to be sent out the OSC/skeleton output on every bang. The output is a message of 4 floats representing an angle of rotation in degrees around a vector (a, x, y, z). An example of usage is to set the `@rotate` attribute on a jit.anim.node to these values.
 
 `hardware [unknown]` Identifies the model of Kinect hardware attached where 0=unknown, 1=Kinect for XBox, 2=Kinect for Windows. This value is not always specific and may require the Kinect to be open and operating.
 
 `idkinect [unknown]` Identifies the USB id for the specific Kinect associated with this specific dp.kinect. This enables multiple Kinects to be used on a single Windows computer. You can retrieve a list of possible USB ids by sending the message `getusbidlist` to dp.kinect.
 
-`imageuntwist [off]` Needed degrees of rotation to rotate (re-orient) the depth, color, and ir maps so that pixels at the top are away from gravity and pixels at the bottom are towards gravity. An example of usage is to set the `@theta` attribute of jit.rota to this value (converted to radians) and then send the color image matrix from dp.kinect to jit.rota.
+`imageuntwist [off]` Needed degrees of rotation to rotate (re-orient) the depth, color, and ir maps so that pixels at the top are away from gravity and pixels at the bottom are towards gravity. An example of usage is to set the `@theta` attribute of jit.rota to this value (converted to radians) and then send the color image matrix from dp.kinect to jit.rota. This message sent out the OSC/skeleton output on every bang
 
 `iremitter [on]` Enable or disable the infrared emitter on the Kinect sensor. The Kinect for Xbox v1.0 hardware does not support this functionality.
 
@@ -77,7 +77,7 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `depthmapres [640x480]` Choice of resolution for the depthmap where 0=80x60, 1=320x240, and 2=640x480. Not all resolutions are supported given Kinect hardware capabilities.
 
-`flooronbang [off]` Choice on/off to output the `@floor` attribute values via OSC/route on the 4th outlet for every bang. More efficient than querying the attribute if you need the data on every bang.
+`flooronbang [off]` Choice on/off to output the `@floor` attribute values via OSC/route outlet for every bang. More efficient than querying the attribute if you need the data on every bang.
 
 `irtype [long]` Choice of the number format for the infrared (IR) matrix output. Available options are char, long, float32, or float64. Choosing char results in a loss of precision.
 
