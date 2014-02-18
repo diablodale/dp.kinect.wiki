@@ -33,8 +33,10 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
-v0.89  First public release with 64-bit support  
-v0.88  Internal changes  
+v0.91 Joint 32 and 64-bit release, improved YUV quality, multiple Kinect joints data buffering fix  
+v0.90 Yet more error handling for sudden unplug of Kinect, more 64-bit porting  
+v0.89 First public release with 64-bit support  
+v0.88 Internal changes  
 v0.87 Added automated registration and unregistration. Good for automated installation/setup  
 v0.86 Detailed color camera control on Kinect for Windows sensors, new registration mechanism  
 v0.85 new face tracking feature; better scaling across multiple CPU cores for all features by using multiple worker threads  
@@ -44,8 +46,6 @@ v0.82 changed order of soundinfo data available on its attribute and message on 
 v0.81 Enabled speech and soundsourceinfo to be used even when no visual data is being streamed  
 v0.80 Major feature update. Many features previously private are not public. Wiki documentation is in progress  
 v0.70 attributes in the inspector are now categorized; general internal improvements  
-v0.69 fix for Max 5.x compatibility issue found in v0.6.7  
-v0.67 additional IR output number formats; fixed obscure YUV color bug; updates for Max SDK 6.1.1  
 
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
