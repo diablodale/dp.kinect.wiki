@@ -26,6 +26,8 @@ dp.kinect supports a normal compliment of Max attributes plus the following. The
 
 ### Color Camera Settings
 
+The following attributes can be reset to their defaults by sending the message `resetcolor` to dp.kinect.
+
 `autoexposure [on]` Determines if automatic exposure is enabled.
 
 `autowhitebalance [on]` Determines if automatic white balance is enabled.
