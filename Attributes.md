@@ -24,6 +24,36 @@ dp.kinect supports a normal compliment of Max attributes plus the following. The
 
 `speech [off]` Enables speech recognition and, optionally, speech interference information. All speech recognition or interference information will be output on the OSC/skeleton outlet.
 
+### Color Camera Settings
+
+`autoexposure [on]` Determines if automatic exposure is enabled.
+
+`autowhitebalance [on]` Determines if automatic white balance is enabled.
+
+`backlight [0 = average brightness]` Sets the backlight compensation mode. The value is one of: 0=average brightness, 1=center priority, 2=lowlights priority, 4=center only.
+
+`brightness [0.2156]` Determines the brightness. The range is 0.0 -> 1.0.
+
+`contrast [1.0]` Determines the contrast. The range is 0.5 -> 2.0.
+
+`exposure [4000]` Determines the exposure time in increments of 1/10,000 of a second. The range is 0.0 -> +max.
+
+`frameinterval [0.0]` Determines the frame interval in increments of 1/10,000 of a second. The range is 0.0 -> +max.
+
+`gain [1.0]` Determines the gain, which is a multiplier for the RGB color values. The range is 1.0 -> 16.0.
+
+`gamma [2.2]` Determines the gamma, which is a nonlinear operation for coding luminance data in the color image. The range is 1.0 -> 2.8.
+
+`hue [0.0]` Determines the hue, which describes the shade of a color. The range is +/–22.0.
+
+`powerfreq [0 = disabled]` Determines the power line frequency filter applied to the color image. This may improve your color image in the presence of flickering or scan rates of light sources. It is one of the following values: 0=disabled, 1=50Hz, 2=60Hz.
+
+`saturation [1.0]` Determines the saturation, which is the colorfulness of a color relative to its own brightness. The range is 0.0 -> 2.0.
+
+`sharpness [0.5]` Determines the sharpness, which describes the amount of detail visible. The range is 0.0 -> 1.0.
+
+`whitebalance [2700]` Determines the white balance, which is a color temperature in degrees Kelvin. The range is 2700 -> 6500.
+
 ###Face Tracking
 The face tracking features are in the process of being documented. See the demo patcher included in the dp.kinect download for example usage.
 
@@ -110,6 +140,8 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 `flipx [off]` Choice on/off to enable flipping/negating the X axis values for all data output.
 
 `gravsmooth [0.05]` A value from 0.0 to 1.0 which adjusts the amount of smoothing applied to gravity values. This attribute most visibly affects the responsiveness/smoothness of `@rotatemethod=2 (gravity)`.
+
+`irgamma [1.0]` A value from 0.0 to +max which applies a traditional gamma adjustment to the irmap values. This could be used to brighten dim areas of the infrared image without overexposing the entire image.
 
 `posconfidence [0.5]` Sets the confidence filter for skeleton positions. The confidence of a skeleton position must be this value or higher. There are only three possible confidence values [0.0, 0.5, 1.0] from the Kinect hardware. Therefore, the default allows only values of normal and high confidence.
 
