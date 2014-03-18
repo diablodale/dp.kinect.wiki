@@ -33,6 +33,7 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Output is very compatible with the output of jit.openni to aid in migration
 
 ###Recent Changes##
+v0.92 added irgamma feature; allowing control of a gamma function for the IR image  
 v0.91 Joint 32 and 64-bit release, improved YUV quality, multiple Kinect joints data buffering fix  
 v0.90 Yet more error handling for sudden unplug of Kinect, more 64-bit porting  
 v0.89 First public release with 64-bit support  
@@ -52,7 +53,7 @@ v0.70 attributes in the inspector are now categorized; general internal improvem
 * Optional joint orientation data is different than in jit.openni
 * Only supports 32-bit Max at this time
 
-###Input Message Support#
+###Messages Supported#
 `bang` Causes the Kinect to be queried for any updated data with optional waiting/blocking. After this, matrices and message-based data are output from the outlets as configured using the [attributes](wiki/Attributes).
 
 `open` Initializes and opens a connection to a specific Kinect. If only one Kinect is attached to the computer and no `@idkinect` has been set, then dp.kinect defaults to the only attached Kinect. Success/failure is reported at dumpout.
@@ -70,6 +71,8 @@ v0.70 attributes in the inspector are now categorized; general internal improvem
 
     pixeltoskel 110 85 2.4    <-- sent to the inlet
     pixeltoskel -0.42012 0.294084 2.4    <-- received from the outlet
+
+`resetcolor` Resets all the color camera image settings to their defaults.
 
 This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
 
