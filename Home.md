@@ -46,7 +46,6 @@ v0.85 new face tracking feature; better scaling across multiple CPU cores for al
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
 * Optional joint orientation data is different than in jit.openni
-* Only supports 32-bit Max at this time
 
 ###Messages Supported#
 `bang` Causes the Kinect to be queried for any updated data with optional waiting/blocking. After this, matrices and message-based data are output from the outlets as configured using the [attributes](wiki/Attributes).
