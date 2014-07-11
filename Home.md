@@ -1,14 +1,14 @@
 Documentation for dp.kinect is available below, in the descriptive information readily available in the Max inspector for dp.kinect, or implied with the usage examples in the included demo patcher.
 
-dp.kinect within the Beta period has a limited registration lifespan; typically 2-4 weeks from the release date. The intention is to encourage frequent updating and feedback during the Beta period.
+The dp.kinect download includes a 14-day trial license. After this trial, you will need to purchase a license to continue using dp.kinect.
 
 The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below may be known or unknown. I request you look at the closed and issues at  https://github.com/diablodale/dp.kinect/issues and open a new issue as needed.
 
 ###Setup#
 * Windows 7 or Windows 8
 * Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
-* Install [Kinect Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). If you are developing new Kinect software, install instead the [Microsoft Kinect SDK v1.7 or higher](http://www.microsoft.com/en-us/kinectforwindows/develop/developer-downloads.aspx). Older Runtime and SDK versions 1.5.2 and 1.6 have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
-* Download the dp.kinect archive from http://hidale.com/dp-kinect/#download. Open the archive.
+* Install [Kinect for Windows Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). Older runtimes have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
+* Download dp.kinect from http://hidale.com/dp-kinect/#download. Open the ZIP archive.
 * Place all files from the distribution archive into a common directory.
 * FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/dp-kinect/#download.
 * **_NEW!!_** Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key distributed with the archive. No data is sent or received from the Internet during this registration.
