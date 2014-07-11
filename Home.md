@@ -5,7 +5,7 @@ The dp.kinect download includes a 14-day trial license. After this trial, you wi
 The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below may be known or unknown. I request you look at the closed and issues at  https://github.com/diablodale/dp.kinect/issues and open a new issue as needed.
 
 ###Setup#
-* Windows 7, 8, 8.1
+* Windows 7, Windows 8, Windows 8.1
 * Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
 * Install [Kinect for Windows Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). Older runtimes have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
 * Download dp.kinect from http://hidale.com/dp-kinect/#download. Open the ZIP archive.
