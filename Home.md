@@ -1,17 +1,19 @@
-Documentation for dp.kinect is available below, in the descriptive information readily available in the Max inspector for dp.kinect, or implied with the usage examples in the included demo patcher.
+dp.kinect exposes the functionality of the Microsoft Kinect for Windows v1 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup, and reference guide.
 
-The dp.kinect download includes a 14-day trial license. After this trial, you will need to purchase a license to continue using dp.kinect.
-
-The output of the external should be equivalent to jit.openni. The attributes have changed from jit.openni. This is intentional. You will often find an equivalent attribute. Any differences or issues not disclosed below may be known or unknown. I request you look at the closed and issues at  https://github.com/diablodale/dp.kinect/issues and open a new issue as needed.
+Strongly recommended sources of additional leaning and documentation include
+* Max tutorials. This core knowledge on sending messages and manipulating Jitter matricies is essential. You can find the tutorials under the Help menu in Max.
+* Microsoft [Kinect programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx). This guide teaches you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
+* The demo patch included with dp.kinect. This demo patch demonstrates simple and quick usage of dp.kinect. You can also find advanced usage in the subpatch.
 
 ###Setup#
+* Kinect for Windows v1 sensor
 * Windows 7, Windows 8, Windows 8.1
 * Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
 * Install [Kinect for Windows Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). Older runtimes have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
 * Download dp.kinect from http://hidale.com/dp-kinect/#download. Open the ZIP archive.
 * Place all files from the distribution archive into a common directory.
 * FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/dp-kinect/#download.
-* **_NEW!!_** Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key distributed with the archive. No data is sent or received from the Internet during this registration.
+* Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key distributed with the archive. This grants you a 14-day trial license. After this trial, you will need to [purchase a license](http://hidale.com/dp-kinect/) to continue using dp.kinect.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 
 dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microsoft enforces some of their licensing terms via Kinect hardware/software which exposes different functionality. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
@@ -32,7 +34,7 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Two levels of error messages to aid in debugging
 * Output is very compatible with the output of jit.openni to aid in migration
 
-###Recent Changes##
+###Recent Changes#
 v0.93 Internal changes  
 v0.92 added irgamma feature; allowing control of a gamma function for the IR image  
 v0.91 Joint 32 and 64-bit release, improved YUV quality, multiple Kinect joints data buffering fix  
@@ -43,9 +45,13 @@ v0.87 Added automated registration and unregistration. Good for automated instal
 v0.86 Detailed color camera control on Kinect for Windows sensors, new registration mechanism  
 v0.85 new face tracking feature; better scaling across multiple CPU cores for all features by using multiple worker threads
 
+###Compatibility with jit.openni##
+The output of the external is compatible with jit.openni yet faster, more stable, and more accurate. The attributes to control options have changed from jit.openni. This is intentional. You will often find an equivalent attribute.
+
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
 * Optional joint orientation data is different than in jit.openni
+* If you experience bugs or failures with dp.kinect, please research past issues at  https://github.com/diablodale/dp.kinect/issues. If you still do not find a solution to your issue, please open a new issue.
 
 ###Messages Supported#
 `bang` Causes the Kinect to be queried for any updated data with optional waiting/blocking. After this, matrices and message-based data are output from the outlets as configured using the [attributes](wiki/Attributes).
