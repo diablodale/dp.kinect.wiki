@@ -16,10 +16,6 @@ Strongly recommended sources of additional leaning and documentation include
 * Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key distributed with the archive. This grants you a 14-day trial license. After this trial, you will need to [purchase a license](http://hidale.com/dp-kinect/) to continue using dp.kinect.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 
-dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microsoft enforces some of their licensing terms via Kinect hardware/software which exposes different functionality. Part of the topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
-
-**Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
-
 ###Major Features#
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
 * User/player identification, location, and occlusion
@@ -34,23 +30,20 @@ dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Microso
 * Two levels of error messages to aid in debugging
 * Output is very compatible with the output of jit.openni to aid in migration
 
+###Terms of Use and Licensing#
+dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
+
 ###Recent Changes#
+v1.00 improved YUV alignment  
 v0.93 Internal changes  
 v0.92 added irgamma feature; allowing control of a gamma function for the IR image  
-v0.91 Joint 32 and 64-bit release, improved YUV quality, multiple Kinect joints data buffering fix  
-v0.90 Yet more error handling for sudden unplug of Kinect, more 64-bit porting  
-v0.89 First public release with 64-bit support  
-v0.88 Internal changes  
-v0.87 Added automated registration and unregistration. Good for automated installation/setup  
-v0.86 Detailed color camera control on Kinect for Windows sensors, new registration mechanism  
-v0.85 new face tracking feature; better scaling across multiple CPU cores for all features by using multiple worker threads
 
 ###Compatibility with jit.openni##
-The output of the external is compatible with jit.openni yet faster, more stable, and more accurate. The attributes to control options have changed from jit.openni. This is intentional. You will often find an equivalent attribute.
+The output of the external is compatible with jit.openni yet faster, more stable, and more accurate. The one exception is that the optional joint orientation/rotation data is different than in jit.openni. The attribute names to control features have changed. This is intentional. You will often find an equivalent attribute. **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
-* Optional joint orientation data is different than in jit.openni
+* The 3D coordinates for facetracking are not rotated by gravity or elevation of the Kinect. This feature will be added in a future release.
 * If you experience bugs or failures with dp.kinect, please research past issues at  https://github.com/diablodale/dp.kinect/issues. If you still do not find a solution to your issue, please open a new issue.
 
 ###Messages Supported#
