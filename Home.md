@@ -7,7 +7,7 @@ Strongly recommended sources of additional leaning and documentation include
 
 ###Setup#
 * Kinect for Windows v1 sensor
-* Windows 7, Windows 8, Windows 8.1
+* Windows 7 or newer. Windows 8.1 x64 is recommended.
 * Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
 * Install [Kinect for Windows Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). Older runtimes have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
 * Download dp.kinect from http://hidale.com/dp-kinect/#download. Open the ZIP archive.
@@ -28,7 +28,7 @@ Strongly recommended sources of additional leaning and documentation include
 * Data filtering, smoothing, rotation to gravity, synchronization
 * Accelerometer readings and tilt motor control
 * Two levels of error messages to aid in debugging
-* Output is very compatible with the output of jit.openni to aid in migration
+* Output is compatible with the output of jit.openni to aid in migration
 
 ###Terms of Use and Licensing#
 dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
