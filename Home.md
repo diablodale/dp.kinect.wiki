@@ -5,16 +5,18 @@ Strongly recommended sources of additional leaning and documentation include
 * Microsoft [Kinect programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx). This guide teaches you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
 * The demo patch included with dp.kinect. This demo patch demonstrates simple and quick usage of dp.kinect. You can also find advanced usage in the subpatch.
 
-###Setup#
-* Kinect for Windows v1 sensor
-* Windows 7 or newer. Windows 8.1 x64 is recommended.
-* Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
-* Install [Kinect for Windows Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). Older runtimes have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
-* Download dp.kinect from http://hidale.com/dp-kinect/#download. Open the ZIP archive.
-* Place all files from the distribution archive into a common directory.
-* FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/dp-kinect/#download.
-* Register dp.kinect by clicking the register button in the demo patch and choosing the dpkinect.dpreg registration key distributed with the archive. This grants you a 14-day trial license. After this trial, you will need to [purchase a license](http://hidale.com/dp-kinect/) to continue using dp.kinect.
-* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
+###Setup Guide#
+1. Install Windows 7 or newer. Windows 8.1 x64 is recommended.
+2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
+3. Install [Kinect for Windows Runtime v1.7 or higher](http://www.microsoft.com/en-us/download/details.aspx?id=36997). Older runtimes have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
+4. Plug your Kinect for Windows v1 sensor into a USB 2.0 port. Please do not plug any other USB devices into the same USB 2.0 controller because the Microsoft Kinect drivers need a lot of bandwidth.
+5. Download dp.kinect from http://hidale.com/shop/dp-kinect/#download. Open the ZIP archive.
+6. Place all files from this ZIP archive into a common directory.
+7. FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/shop/dp-kinect/#download.
+8. Open the dp.kinect patch from the ZIP archive.
+9. If you want a 14-day trial test period for dp.kinect, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect/) for dp.kinect, please use the registration name and key you were provided.
+9. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registraion key file.
+10. I hope you have fun! :-)
 
 ###Major Features#
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
@@ -30,8 +32,8 @@ Strongly recommended sources of additional leaning and documentation include
 * Two levels of error messages to aid in debugging
 * Output is compatible with the output of jit.openni to aid in migration
 
-###Terms of Use and Licensing#
-dp.kinect licensing terms are available at http://hidale.com/dp-kinect/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
+###Terms of Use, Licensing, Conditions, and Warranty#
+dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
 ###Recent Changes#
 v1.00 improved YUV alignment  
@@ -44,6 +46,7 @@ The output of the external is compatible with jit.openni yet faster, more stable
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
 * The 3D coordinates for facetracking are not rotated by gravity or elevation of the Kinect. This feature will be added in a future release.
+* When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect, please research past issues at  https://github.com/diablodale/dp.kinect/issues. If you still do not find a solution to your issue, please open a new issue.
 
 ###Messages Supported#
