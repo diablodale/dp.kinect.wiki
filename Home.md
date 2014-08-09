@@ -39,7 +39,7 @@ v0.93 Internal changes
 v0.92 added irgamma feature; allowing control of a gamma function for the IR image  
 
 ###Compatibility with jit.openni##
-The output of the external is compatible with jit.openni yet faster, more stable, and more accurate. The one exception is that the optional joint orientation/rotation data is different than in jit.openni. The attribute names to control features have changed. This is intentional. You will often find an equivalent attribute. **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
+The output of the external is compatible with jit.openni yet faster, more stable, and more accurate. The one exception regarding output is that the optional joint orientation/rotation data is different than in jit.openni. Please note, the attribute names to control features have changed. This is intentional. You will often find an equivalent attribute. **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
 ###Known Issues or Limitations#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
