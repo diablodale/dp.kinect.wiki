@@ -1,4 +1,4 @@
-dp.kinect exposes the functionality of the Microsoft Kinect for Windows v1 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup, and reference guide.
+dp.kinect exposes the functionality of the Microsoft Kinect for Windows v1 sensor to the [Max](http://cycling74.com/) patching environment. Below you will find the system requirements, setup guide, and reference documentation.
 
 Strongly recommended sources of additional leaning and documentation include
 * Max tutorials. This core knowledge on sending messages and manipulating Jitter matricies is essential. You can find the tutorials under the Help menu in Max.
@@ -49,6 +49,7 @@ The output of the external is compatible with jit.openni yet faster, more stable
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect, please research past issues at  https://github.com/diablodale/dp.kinect/issues. If you still do not find a solution to your issue, please open a new issue.
 
+##Reference Documentation#
 ###Messages Supported#
 `bang` Causes the Kinect to be queried for any updated data with optional waiting/blocking. After this, matrices and message-based data are output from the outlets as configured using the [attributes](wiki/Attributes).
 
