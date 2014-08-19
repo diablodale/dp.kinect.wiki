@@ -13,10 +13,13 @@ Strongly recommended sources of additional learning and documentation include
 5. Download dp.kinect from http://hidale.com/shop/dp-kinect/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
 7. FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/shop/dp-kinect/#download.
-8. Open the dp.kinect patch from the ZIP archive.
-9. If you want a 14-day trial test period for dp.kinect, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect/) for dp.kinect, please use the registration name and key you were provided.
-9. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registraion key file.
-10. I hope you have fun! :-)
+8. Next, you must register dp.kinect.
+
+###Register dp.kinect#
+1. Open the dp.kinect patch from the ZIP archive.
+2. If you want a 14-day trial test period for dp.kinect, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect/) for dp.kinect, please use the registration name and key you were provided.
+3. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registraion key file.
+![3 Steps to Register](https://hidale.com/wp-content/uploads/2014/08/how_register.png)
 
 ###Major Features#
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
