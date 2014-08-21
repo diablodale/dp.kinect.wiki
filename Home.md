@@ -46,7 +46,7 @@ v0.92 added irgamma feature; allowing control of a gamma function for the IR ima
 ###Compatibility with jit.openni##
 The output of the external is compatible with jit.openni yet faster, more stable, and more accurate. The one exception regarding output is that the optional joint orientation/rotation data is different than in jit.openni. Please note, the attribute names to control features have changed. This is intentional. You will often find an equivalent attribute. **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
-###Known Issues or Limitations#
+###Known Issues, Limitations, Report Problems#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
 * The 3D coordinates for facetracking are not rotated by gravity or elevation of the Kinect. This feature will be added in a future release.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
