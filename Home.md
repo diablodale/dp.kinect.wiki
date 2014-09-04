@@ -39,6 +39,7 @@ Strongly recommended sources of additional learning and documentation include
 dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
 ###Recent Changes#
+v1.02 YUV more compatible with Max's studio swing (previously output full swing)  
 v1.00 improved YUV alignment  
 v0.93 Internal changes  
 v0.92 added irgamma feature; allowing control of a gamma function for the IR image  
