@@ -39,12 +39,15 @@ Strongly recommended sources of additional learning and documentation include
 dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
 ###Recent Changes#
-v1.03 fixed face 2d points output and crash on close bug
+v1.03 fixed face 2d points output and crash on close bug  
 v1.02 YUV more compatible with Max's studio swing (previously output full swing)  
 v1.00 improved YUV alignment  
 
 ###Compatibility with jit.openni##
-The output of the external is compatible with jit.openni yet faster, more stable, and more accurate. The one exception regarding output is that the optional joint orientation/rotation data is different than in jit.openni. Please note, the attribute names to control features have changed. This is intentional. You will often find an equivalent attribute. **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
+* Output of dp.kinect is compatible with jit.openni yet faster, more stable, and more accurate
+* One exception regarding output is that the optional joint orientation/rotation data is different than in jit.openni. Please see the below documentation for details.
+* The attribute names to control features have changed. This is intentional. You will often find an equivalent attribute.
+* **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
 ###Known Issues, Limitations, Report Problems#
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
