@@ -39,6 +39,7 @@ Strongly recommended sources of additional learning and documentation include
 dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
 ###Recent Changes#
+v1.04 added some verbose debug output
 v1.03 fixed face 2d points output and crash on close bug  
 v1.02 YUV more compatible with Max's studio swing (previously output full swing)  
 v1.00 improved YUV alignment  
