@@ -132,6 +132,44 @@ It is not necessary to enable `@flooronbang` to get this floor data in a message
 ###Face Tracking#
 The face tracking features are in the process of being documented. See the demo patcher included in the dp.kinect download for example usage.
 
+Face tracking occurs when @faces is enabled by choosing the number of faces to track. `@faces 1` tracks one face. `@faces 2` tracks two faces. Most values in face tracking are affected by `@flipx`, `@distmeter` and `@skeletonformat` values; where they are not, it will be specifically noted. Face values are not rotated by gravity or elevation; you will need to do that yourself with jit.anim.node or custom calculations.
+
+Face tracking first requires a tracked skeleton and then will begin to find, distinguish, and converge on the face. Data for face tracking is output on the OSC/route message outlet.
+
+`@faces = 1 or 2` will always output the bounding box around the face in color coordinate space and the 3D pose of the face in the real-world location. You must enable this or all other face tracking options will be ignored.
+
+    OSC                                                  Max route  
+    ----------------------------------------------------------------------------------------------------  
+    /face/id/bounds left top right bottom                face id bounds left top right bottom  
+    /face/id/pose scale xrot yrot zrot xtrn ytrn ztrn    face id pose scale xrot yrot zrot xtrn ytrn ztrn
+
+* `left` is a long integer that represents the leftmost X coordinate of the bounding box
+* `top` is a long integer that represents the topmost Y coordinate of the bounding box
+* `right` is a long integer that represents the rightmost X coordinate of the bounding box
+* `bottom` is a long integer that represents the bottomost Y coordinate of the bounding box
+* `scale` is a float where 1.0 means that it is equal in size to the loaded 3D model (in the model space)
+* `xrot`, `yrot`, `zrot` are floats of Euler rotation angles in degrees of rotation around X, Y, and Z axis
+* `xtrn`, `ytrn`, `ztrn` are floats of 3D translations on the X, Y, and Z axis in real-world space
+
+**2D Face Points**  
+`@face2dpoints = 1` will enable output of up to 100 2D points in color space that describe the face. 87 of the points are correctly shown in [MSDN documentation](http://msdn.microsoft.com/en-us/library/jj130970.aspx#k4w_face_tracked_points). The last 13 points are _incorrect in that documentation_. Instead they are:
+
+* left eye center (88)
+* right eye center (89)
+* nose center (90)
+* left eye brow from inside (91-95)
+* right eye brow from inside (96-100)
+
+The output of OSC is below with the Max route format `@skeletonformat=1` following the same pattern as previous examples.
+
+    OSC  
+    --------------------------------------------------------------------    
+    /face/id/points2d x1 y1 x2 y2 x3 y3 ...
+
+* `x1` and `y1` are long integers and represent the x,y coordinate in color space of point 1 of the face
+* `x2` and `y2` are long integers and represent the x,y coordinate in color space of point 1 of the face
+* there are 100 points, therefore 200 integers will be output
+
 ###Sound Information#
 Information about the sound heard by the Kinect's array microphone occurs by enabling `@soundinfooutput` to one of its two active values. If set to `2 = on bang + attribute`, then the data is output as a message on every bang.
 
