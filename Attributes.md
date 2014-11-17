@@ -57,7 +57,7 @@ The following attributes can be reset to their defaults by sending the message `
 `whitebalance [2700]` Determines the white balance, which is a color temperature in degrees Kelvin. The range is 2700 -> 6500.
 
 ###Face Tracking
-Below are the attributes related to face tracking. Please also reference the [messages output](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data) to understand more details on the output.
+Below are the attributes related to face tracking. Please also reference the [face tracking message output](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) to understand more details on the output.
 
 `faces [0]` Number of faces to track. Kinect v1 can track up to two faces. When enabled, it will output messages related to the 2D bounding box of the face, rotation, translation, and the scale relative to the standard face model.
 
