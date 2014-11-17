@@ -57,7 +57,17 @@ The following attributes can be reset to their defaults by sending the message `
 `whitebalance [2700]` Determines the white balance, which is a color temperature in degrees Kelvin. The range is 2700 -> 6500.
 
 ###Face Tracking
-The face tracking features are in the process of being documented. See the demo patcher included in the dp.kinect download for example usage.
+Below are the attributes related to face tracking. Please also reference the [messages output](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data) to understand more details on the output.
+
+`faces [0]` Number of faces to track. Kinect v1 can track up to two faces. When enabled, it will output messages related to the 2D bounding box of the face, rotation, translation, and the scale relative to the standard face model.
+
+`face2dpoints [0]` Enables output of 2D points in color camera coordinate space that describe the face. It is one of the following values: 0=disabled, 1=Kinect v1 detailed points, 2=Kinect v2 basic points, 3=Kinect v2 detailed points.
+
+`facesuau [0]` Enables output of shape units (SUs) and animation units (AUs) for the tracked faces. It is one of the following values: 0=disabled, 1=Kinect v1 SU/AUs, 2=Kinect v2 SU/AUs.
+
+`face3dmodel [0]` Enables output of a 3D model of the face in local face coordinate space. Unfortunately, Microsoft provides little documentation on this feature other than it being based on the [Candide-3 model](http://www.icg.isy.liu.se/candide/). It is one of the following values: 0=disabled, 1=output a list describing counterclockwise triangles with each triangle as a group of 9 values representing three 3D vertices, 2=will output a long list of indices and then a long list of 3D points in that index order where the index value is used as a lookup to find the index'th 3D point in the second list.
+
+`facerate [33]` face tracking sample rate in ms
 
 ### Physical
 
