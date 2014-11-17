@@ -39,6 +39,7 @@ Strongly recommended sources of additional learning and documentation include
 dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
 ###Recent Changes#
+v1.06 added forward compat `@face2dpoints=2`, added mm output for face translation  
 v1.05 fixed registration issue that occurred on some active directory computers  
 v1.04 added some verbose debug output  
 v1.03 fixed face 2d points output and crash on close bug  
