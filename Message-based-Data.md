@@ -60,6 +60,8 @@ Examples:
 ###Skeleton Joints#
 Skeleton joint data is generated when `@skeleton` is enabled and orientation can be optionally enabled with @skeleton=2. The x, y, z are real-world coordinates relative to the Kinect are output is influenced by `@distmeter` and `@flipx`. More info about joint positions is available at http://msdn.microsoft.com/en-us/library/hh973074.aspx
 
+The [Microsoft default behavior](https://msdn.microsoft.com/en-us/library/jj131025.aspx#Active_User_Tracking1) for skeleton joint tracking will select the first two recognized users in the field of view. This behavior is consistent (not random), but not driven by specific criteria. At this time, you can not manually select users for skeletal tracking using dp.kinect.
+
 The optional orientation data can be output in four formats/coordinate spaces as controlled by `@orientformat`. The output format and values of the orientation data are different than with jit.openni. You will need to account for this in your patch logic/math.
 
 The orientation data is output in your choice of a quaternion (4 floats) or 4x4 rotation matrix (16 floats). If you were to look at the 3x3 rotation matrix within the 4x4, the first three are the direction of the joint's +X axis given as a 3-vector in the chosen coordinate space, the second three are the +Y axis direction, and the third three are the +Z axis direction.
