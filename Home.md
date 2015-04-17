@@ -12,7 +12,10 @@ Strongly recommended sources of additional learning and documentation include
 4. Plug your Kinect for Windows v1 sensor into a USB 2.0 port. Please do not plug any other USB devices into the same USB 2.0 controller because the Microsoft Kinect drivers need a lot of bandwidth.
 5. Download dp.kinect from http://hidale.com/shop/dp-kinect/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
-7. FaceTrackData.dll is optional and only needed if you want to enable the facetracking feature. You can download this DLL separately from http://hidale.com/shop/dp-kinect/#download.
+7. To use (optional) face tracking...  
+Download the [face tracking data](http://hidale.com/shop/dp-kinect/#download) ZIP file. Open the ZIP archive.  
+Place the FaceTrackData.dll from this ZIP archive into the same directory as the dp.kinect external.  
+For a 64-bit setup, that means dp.kinect.mxe64 and FaceTrackData.dll will be in the same folder.
 8. Next, you must register dp.kinect.
 
 ###Register dp.kinect#
