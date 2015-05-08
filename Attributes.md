@@ -71,7 +71,7 @@ Below are the attributes related to face tracking. Please also reference the [fa
 
 ### Physical
 
-`accel [0. -1. 0. 0.]` Vector (x, y, z, w) pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). The w value is always 0.0. Full details in the [Kinect documentation](http://msdn.microsoft.com/en-us/library/nuisensor.inuisensor.nuiaccelerometergetcurrentreading.aspx).
+`accel [0. -1. 0. 0.]` Four float vector (x, y, z, w) pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). The coordinate system is centered on the sensor, and is a right-handed coordinate system with positive z in the direction the sensor is pointing at. In the default sensor rotation (horizontal, level placement), this will return the vector (0, -1.0, 0, 0). The w value of the Vector4 is always set to 0.0.
 
 `colorfocal [hardware dependent]` Color camera focal length in pixels.
 
