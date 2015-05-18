@@ -21,7 +21,7 @@ For a 64-bit setup, that means dp.kinect.mxe64 and FaceTrackData.dll will be in 
 ###Register dp.kinect#
 1. Open the dp.kinect patch from the ZIP archive.
 2. If you want a 14-day trial test period for dp.kinect, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect/) for dp.kinect, please use the registration name and key you were provided.
-3. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registraion key file.
+3. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registration key file.
 ![3 Steps to Register](https://hidale.com/wp-content/uploads/2014/08/how_register.png)
 
 ###Major Features#
