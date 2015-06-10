@@ -8,7 +8,10 @@ Strongly recommended sources of additional learning and documentation include
 ###Setup Guide#
 1. Install Windows 7 or newer. Windows 8.1 x64 is recommended.
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
-3. Install [Kinect for Windows Runtime v1.x](http://www.microsoft.com/en-us/download/details.aspx?id=36997). Runtime v1.7 has received the most testing. Older runtimes have been casually tested and should function with some features being unavailable on older versions (e.g. 1.5.2 does not support extended depth data).
+3. Install [Kinect for Windows Runtime v1.x](http://www.microsoft.com/en-us/download/details.aspx?id=36997).  
+Runtime v1.5.2 is the oldest version that will function with some features unavailable.  
+Runtime v1.7 has received the most testing.  
+Newer v1.x runtimes should work yet they have received less testing.
 4. Plug your Kinect for Windows v1 sensor into a USB 2.0 port. Please do not plug any other USB devices into the same USB 2.0 controller because the Microsoft Kinect drivers need a lot of bandwidth.
 5. Download dp.kinect from http://hidale.com/shop/dp-kinect/#download. Open the ZIP archive.
 6. Place all files from this ZIP archive into a common directory.
