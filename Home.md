@@ -108,3 +108,8 @@ Depthmap, color image, infrared image, playermap, and point cloud data (all matr
 
 ###Skeleton Position, Joints, Face tracking, Sound Info, Speech Recognition, and Other Data#
 User position, skeleton joints, face tracking, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
+
+###Standalone Application and Collectives
+You can create standalone applications and collectives with dp.kinect. In the Build Collective/Application dialog, click "Include file..." and choose the dp.kinectsupport_xx.dll for your 32 or 64-bit application. If you are using face features, you will need to additionally include the matching FaceTrackData.dll. If you create a standalone application, it may be possible to copy these two files into the support subfolder instead of including them with the Build dialog box.
+
+Please remember that your license for dp.kinect is only for one computer. You or your customers will need to purchase additional licenses for each computer on which your standalone or collective runs.
