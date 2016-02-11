@@ -6,7 +6,7 @@ Strongly recommended sources of additional learning and documentation include
 * The demo patch included with dp.kinect. This demo patch demonstrates simple and quick usage of dp.kinect. You can also find advanced usage in the subpatch.
 
 ###Setup Guide#
-1. Install Windows 7 or newer. Windows 8.1 x64 is recommended.
+1. Install Windows 7 or newer. Windows 8.1 or Windows 10 (64-bit) is recommended.
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
 3. Install the Kinect for Windows v1 Runtime.  
 Runtime v1.5.2 is the oldest version supported. Some features of dp.kinect will be unavailable.  
