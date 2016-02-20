@@ -19,7 +19,10 @@ Runtime v1.5.2 is the oldest version supported. Some features of dp.kinect will 
 Download the [face tracking data](http://hidale.com/shop/dp-kinect/#download) ZIP file. Open the ZIP archive.  
 Place the FaceTrackData.dll from this ZIP archive into the same directory as the dp.kinect external.  
 For a 64-bit setup, that means dp.kinect.mxe64 and FaceTrackData.dll will be in the same folder.
-8. Next, you must register dp.kinect.
+8. To use (optional) speech recognition...  
+Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=27225)  
+Install the [Kinect for Windows v1 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=34809) for your needed language(s). Please note, the demo patcher includes an example that uses the EN-US language.
+9. Next, you must register dp.kinect.
 
 ###Register dp.kinect#
 1. Open the dp.kinect patch from the ZIP archive.
