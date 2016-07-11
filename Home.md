@@ -28,7 +28,7 @@ Install the [Kinect for Windows v1 Language Packs](https://www.microsoft.com/en-
 1. Open the dp.kinect patch from the ZIP archive.
 2. If you want a 14-day trial test period for dp.kinect, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect/) for dp.kinect, please use the registration name and key you were provided.
 3. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registration key file.
-![3 Steps to Register](https://hidale.com/wp-content/uploads/2014/08/how_register.png)
+![3 Steps to Register](https://cloud.githubusercontent.com/assets/679350/16730276/546e61c6-4772-11e6-86a7-3aa1718b7595.png)
 
 ###Major Features#
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
