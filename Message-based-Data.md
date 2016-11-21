@@ -190,7 +190,7 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 **3D Face Model**  
 `@face3dmodel = 1 or 2` will enable output of a 3D model of the face in local face coordinate space. Therefore, the `@distmeter` does not apply to this set of data. This model and its coordinate space can be scaled, translated, and rotated using the 3D `pose` values described above. Unfortunately, Microsoft provides [little documentation](http://msdn.microsoft.com/en-us/library/jj130970.aspx) on this feature other than it being based on the [Candide-3 model](http://www.icg.isy.liu.se/candide/).
 
-[![dp.kinect face model render](http://hidale.com/wp-content/uploads/2013/09/2faces-150x150.jpg)](http://hidale.com/how-social-are-we/2faces/) This is a single rendering of two faces seen by the Kinect; a male is on the left and a female on the right.
+[![dp.kinect face model render](https://cloud.githubusercontent.com/assets/679350/20495958/7f481774-b023-11e6-9f7a-b755faa96952.jpg)](http://hidale.com/how-social-are-we/2faces/) This is a single rendering of two faces seen by the Kinect; a male is on the left and a female on the right.
 
 The data is available in one of two formats:
 
