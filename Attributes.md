@@ -1,6 +1,6 @@
 dp.kinect supports a normal compliment of Max attributes plus the following. They are grouped here in the same way they are visibly grouped in the Max inspector. Defaults are within brackets [] after the attribute name below, for example: `myattributename [off]`
 
-### Audio and Speech
+### Audio and Speech #
 
 `autogain [off]` Automatic gain control for audio.
 
@@ -24,7 +24,7 @@ dp.kinect supports a normal compliment of Max attributes plus the following. The
 
 `speech [off]` Enables speech recognition and, optionally, speech interference information. All speech recognition or interference information will be output on the OSC/skeleton outlet.
 
-### Color Camera Settings
+### Color Camera Settings #
 
 The following attributes can be reset to their defaults by sending the message `resetcolor` to dp.kinect.
 
@@ -56,7 +56,7 @@ The following attributes can be reset to their defaults by sending the message `
 
 `whitebalance [2700]` Determines the white balance, which is a color temperature in degrees Kelvin. The range is 2700 -> 6500.
 
-###Face Tracking
+### Face Tracking #
 Below are the attributes related to face tracking. Please also reference the [face tracking message output](https://github.com/diablodale/dp.kinect/wiki/Message-based-Data#face-tracking) to understand more details on the output.
 
 `faces [0]` Number of faces to track. Kinect v1 can track up to two faces. When enabled, it will output messages related to the 2D bounding box of the face, rotation, translation, and the scale relative to the standard face model.
@@ -69,7 +69,7 @@ Below are the attributes related to face tracking. Please also reference the [fa
 
 `facerate [33]` face tracking sample rate in ms
 
-### Physical
+### Physical #
 
 `accel [0. -1. 0. 0.]` Four float vector (x, y, z, w) pointing in the direction of gravity in gravity units (where 1 unit = 9.81m/s^2). The coordinate system is centered on the sensor, and is a right-handed coordinate system with positive z in the direction the sensor is pointing at. In the default sensor rotation (horizontal, level placement), this will return the vector (0, -1.0, 0, 0). The w value of the Vector4 is always set to 0.0.
 
@@ -105,7 +105,7 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `verbose [off]` Enable or disable verbose error and warning messages to be output in the Max window to aid debugging.
 
-### Visual
+### Visual #
 
 `colormap [off]` Choice of colormap to be output on the 2nd outlet where 0=off, 1=RGB, 2=RGB from YUV, and 3=YUV. Kinect v1 hardware does not have enough bandwidth to output color and IR data at the same time. **Warning** that all known versions of Max 5, 6, and 7 incorrectly manipulate YUV data. You will have slight shifts in tint, saturation, and brightness. This is a core Max bug. If you need high color fidelity, then work with RGB matrices.
 
@@ -141,7 +141,7 @@ Natively, the Kinect SDK describes the clipping plane as an equation. Given the 
 
 `waittime [100]` The number of milliseconds to wait for frames of data from the Kinect hardware. The default value is likely the best.
 
-### Visual Adjustment
+### Visual Adjustment #
 
 `align [off]` Choice of alignment for the color frame to the depth frame where 0=none and 1=color aligned to the depth frame.
 
