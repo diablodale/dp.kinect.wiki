@@ -190,34 +190,34 @@ The output of OSC is below with the Max route format `@skeletonformat=1` followi
 **3D Face Model**  
 `@face3dmodel = 1 or 2` will enable output of a 3D model of the face in local face coordinate space. Therefore, the `@distmeter` does not apply to this set of data. This model and its coordinate space can be scaled, translated, and rotated using the 3D `pose` values described above. Unfortunately, Microsoft provides [little documentation](http://msdn.microsoft.com/en-us/library/jj130970.aspx) on this feature other than it being based on the [Candide-3 model](http://www.icg.isy.liu.se/candide/).
 
-[![dp.kinect face model render](https://cloud.githubusercontent.com/assets/679350/20495958/7f481774-b023-11e6-9f7a-b755faa96952.jpg)](http://hidale.com/how-social-are-we/2faces/) This is a single rendering of two faces seen by the Kinect; a male is on the left and a female on the right.
+[![dp.kinect face model render](https://cloud.githubusercontent.com/assets/679350/20495958/7f481774-b023-11e6-9f7a-b755faa96952.jpg)](http://hidale.com/how-social-are-we/2faces/) This is a rendering of two faces seen by the Kinect; a male is on the left and a female on the right.
 
 The data is available in one of two formats:
 
 1) `@face3dmodel=1` will output the `triangles` list describing counterclockwise triangles. Each triangle is a group of 9 values representing three 3D vertices; each vertex being an xyz coordinate
-
-    OSC below (@skeletonformat=1 is also supported)
-    --------------------------------------------------------------------    
-    /face/id/triangles t1_v1_x t1_v1_y t1_v1_z t1_v2_x t1_v2_y t1_v2_z t1_v3_x t1_v3_y t1_v3_z ...
-
-* `t1_v1_x`, `t1_v1_y`, `t1_v1_z` are floats representing the x, y, z coordinates in local face coordinate space for the first vertex of the triangle
-* `t1_v2_x`, `t1_v2_y`, `t1_v2_z` are floats representing the x, y, z coordinates in local face coordinate space for the second vertex of the triangle
-* `t1_v3_x`, `t1_v3_y`, `t1_v3_z` are floats representing the x, y, z coordinates in local face coordinate space for the third vertex of the triangle
-* the above grouping of 9 repeats to describe all triangles in the model
+   ```
+   OSC below (@skeletonformat=1 is also supported)
+   --------------------------------------------------------------------    
+   /face/id/triangles t1_v1_x t1_v1_y t1_v1_z t1_v2_x t1_v2_y t1_v2_z t1_v3_x t1_v3_y t1_v3_z ...
+   ```
+   * `t1_v1_x`, `t1_v1_y`, `t1_v1_z` are floats representing the x, y, z coordinates in local face coordinate space for the first vertex of the triangle
+   * `t1_v2_x`, `t1_v2_y`, `t1_v2_z` are floats representing the x, y, z coordinates in local face coordinate space for the second vertex of the triangle
+   * `t1_v3_x`, `t1_v3_y`, `t1_v3_z` are floats representing the x, y, z coordinates in local face coordinate space for the third vertex of the triangle
+   * the above grouping of 9 repeats to describe all triangles in the model
 
 2) `@face3dmodel=2` will output a long list of indices and then a long list of 3D points in that index order. Each triangle is described by three index values representing the three vertices in counterclockwise order. The index value is used as a lookup to find the index'th 3D point in the second list. The second list is a series of 3D points; each point being an xyz coordinate. A single 3D point will likely be referenced by its index more than one time because the triangles in the face model will share vertices.
-
-    OSC below (@skeletonformat=1 is also supported)  
-    --------------------------------------------------------------------  
-    /face/id/indices t1_v1_idx t1_v2_idx t1_v3_idx t2_v1_idx t2_v2_idx t2_v3_idx ...  
-    /face/id/vertices v1_x v1_y v1_z v2_x v2_y v2_z ...
-
-* `t1_v1_idx`, `t1_v2_idx`, `t1_v3_idx` are long integers representing the index lookup for the first, second, and third 3D point for each vertex of the first triangle
-* `t2_v1_idx`, `t2_v2_idx`, `t2_v3_idx` are long integers representing the index lookup for the first, second, and third 3d point for each vertex of the second triangle
-* The above pattern repeats until all triangles in the model are described with each their three indices
-* `v1_x`, `v1_y`, `v1_z` represent the x, y, z coordinate for a 3D point in local face coordinate space
-* `v2_x`, `v2_y`, `v2_z` represent the x, y, z coordinate for another 3D point in local face coordinate space
-* The above pattern of 3D points is repeated until all 3D points needed to create the model are output.
+   ```
+   OSC below (@skeletonformat=1 is also supported)  
+   --------------------------------------------------------------------  
+   /face/id/indices t1_v1_idx t1_v2_idx t1_v3_idx t2_v1_idx t2_v2_idx t2_v3_idx ...  
+   /face/id/vertices v1_x v1_y v1_z v2_x v2_y v2_z ...
+   ```
+   * `t1_v1_idx`, `t1_v2_idx`, `t1_v3_idx` are long integers representing the index lookup for the first, second, and third 3D point for each vertex of the first triangle
+   * `t2_v1_idx`, `t2_v2_idx`, `t2_v3_idx` are long integers representing the index lookup for the first, second, and third 3d point for each vertex of the second triangle
+   * The above pattern repeats until all triangles in the model are described with each their three indices
+   * `v1_x`, `v1_y`, `v1_z` represent the x, y, z coordinate for a 3D point in local face coordinate space
+   * `v2_x`, `v2_y`, `v2_z` represent the x, y, z coordinate for another 3D point in local face coordinate space
+   * The above pattern of 3D points is repeated until all 3D points needed to create the model are output.
 
 ### Sound Information #
 Information about the sound heard by the Kinect's array microphone occurs by enabling `@soundinfooutput` to one of its two active values. If set to `2 = on bang + attribute`, then the data is output as a message on every bang.
