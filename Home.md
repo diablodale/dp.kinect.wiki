@@ -5,7 +5,7 @@ Strongly recommended sources of additional learning and documentation include
 * Microsoft [Kinect programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx). This guide teaches you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
 * The demo patch included with dp.kinect. This demo patch demonstrates simple and quick usage of dp.kinect. You can also find advanced usage in the subpatch.
 
-###Setup Guide#
+### Setup Guide #
 1. Install Windows 7 or newer. Windows 8.1 or Windows 10 (64-bit) is recommended.
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested
 3. Install the Kinect for Windows v1 Runtime.  
@@ -24,13 +24,13 @@ Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en
 Install the [Kinect for Windows v1 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=34809) for your needed language(s). Please note, the demo patcher includes an example that uses the EN-US language.
 9. Next, you must register dp.kinect.
 
-###Register dp.kinect#
+### Register dp.kinect #
 1. Open the dp.kinect patch from the ZIP archive.
 2. If you want a 14-day trial test period for dp.kinect, you can use the registration name "trial" without the quotes and the trial.dpreg registration key from the ZIP archive. If you [purchased a license](http://hidale.com/shop/dp-kinect/) for dp.kinect, please use the registration name and key you were provided.
 3. Register dp.kinect by entering your registration name in the top text box, clicking the register button, and choosing your registration key file.
 ![3 Steps to Register](https://cloud.githubusercontent.com/assets/679350/16730276/546e61c6-4772-11e6-86a7-3aa1718b7595.png)
 
-###Major Features#
+### Major Features #
 * Image and depth sensor output in several formats, sizes, extended ranges, etc.
 * User/player identification, location, and occlusion
 * Skeleton joint tracking with orientations
@@ -44,10 +44,10 @@ Install the [Kinect for Windows v1 Language Packs](https://www.microsoft.com/en-
 * Two levels of error messages to aid in debugging
 * Output is compatible with the output of jit.openni to aid in migration
 
-###Terms of Use, Licensing, Conditions, and Warranty#
+### Terms of Use, Licensing, Conditions, and Warranty #
 dp.kinect terms of use, licensing, conditions, and warranty are at http://hidale.com/terms/. Separately, Microsoft enforces their Kinect licensing terms by changes in functionality. Part of this topic is discussed at http://msdn.microsoft.com/en-us/library/hh855358.aspx
 
-###Recent Changes#
+### Recent Changes #
 v1.06 added forward compat `@face2dpoints=2`, added mm output for face translation  
 v1.05 fixed registration issue that occurred on some active directory computers  
 v1.04 added some verbose debug output  
@@ -55,20 +55,20 @@ v1.03 fixed face 2d points output and crash on close bug
 v1.02 YUV more compatible with Max's studio swing (previously output full swing)  
 v1.00 improved YUV alignment  
 
-###Compatibility with jit.openni##
+### Compatibility with jit.openni #
 * Output of dp.kinect is compatible with jit.openni yet faster, more stable, and more accurate
 * One exception regarding output is that the optional joint orientation/rotation data is different than in jit.openni. Please see the below documentation for details.
 * The attribute names to control features have changed. This is intentional. You will often find an equivalent attribute.
 * **Caution:** Installing the official Microsoft Kinect runtime/drivers and the SensorKinect driver for OpenNI v1.x is not supported.
 
-###Known Issues, Limitations, Report Problems#
+### Known Issues, Limitations, Report Problems #
 * The Kinect v1 hardware does not support simultaneous color and IR streams; the hardware is bandwidth limited
 * The 3D coordinates for facetracking are not rotated by gravity or elevation of the Kinect. This feature will be added in a future release.
 * When you create a dp.kinect object in Max, it is possible you receive an error message saying you are missing the Microsoft Visual C++ 2012 Runtime. If you do receive this error, easily download and install the needed package from http://www.microsoft.com/en-us/download/details.aspx?id=30679
 * If you experience bugs or failures with dp.kinect, please research past issues at  https://github.com/diablodale/dp.kinect/issues. If you still do not find a solution to your issue, please open a new issue.
 
-##Reference Documentation#
-###Messages Supported#
+## Reference Documentation #
+### Messages Supported #
 `bang` Causes the Kinect to be queried for any updated data with optional waiting/blocking. After this, matrices and message-based data are output from the outlets as configured using the [attributes](wiki/Attributes).
 
 `open` Initializes and opens a connection to a specific Kinect. If only one Kinect is attached to the computer and no `@idkinect` has been set, then dp.kinect defaults to the only attached Kinect. Success/failure is reported at dumpout.
@@ -91,7 +91,7 @@ v1.00 improved YUV alignment
 
 This object also supports the normal compliment of Max/Jitter messages to set/query attributes, get a summary via dumpout, etc. Its dumpout output will follow standard conventions through use of standard Max/Jitter APIs.
 
-###Special Dumpout Messages#
+### Special Dumpout Messages #
 Some messages are automatically generated and output simultaneously from the dumpout outlets of all dp.kinects created in Max.
 
 `newkinect` Indicates that a new Kinect was plugged into the computer. It will be followed by two symbols. The first symbol is the USB ID for the new Kinect plugged in. The second symbol is a pseudo-unique identifier for the Kinect hardware and should not be used. This is an example message received after a Kinect was plugged into a computer:
@@ -103,16 +103,16 @@ Some messages are automatically generated and output simultaneously from the dum
     lostkinect USB\VID_0409&PID_005A\5&332C30EE&0&2 
 
 
-###Attributes#
+### Attributes #
 Attributes are now [documented on their own page](wiki/Attributes).
 
-###Depth, Color, IR, Playermap, Point Cloud#
+### Depth, Color, IR, Playermap, Point Cloud #
 Depthmap, color image, infrared image, playermap, and point cloud data (all matrix-based) are now [documented on their own page](wiki/Matrix-Based-Data).
 
-###Skeleton Position, Joints, Face tracking, Sound Info, Speech Recognition, and Other Data#
+### Skeleton Position, Joints, Face tracking, Sound Info, Speech Recognition, and Other Data #
 User position, skeleton joints, face tracking, sound information, speech recognition, floor identification, and all other message-based data of this nature are now [documented on their own page](wiki/Message-based-Data).
 
-###Standalone Application and Collectives
+### Standalone Application and Collectives #
 You can create standalone applications and collectives with dp.kinect. In the Build Collective/Application dialog, click "Include file..." and choose the dp.kinectsupport_xx.dll for your 32 or 64-bit application. If you are using face features, you will need to additionally include the matching FaceTrackData.dll. If you create a standalone application, it may be possible to copy these two files into the support subfolder instead of including them with the Build dialog box.
 
 Please remember that your license for dp.kinect is only for one computer. You or your customers will need to purchase additional licenses for each computer on which your standalone or collective runs.
