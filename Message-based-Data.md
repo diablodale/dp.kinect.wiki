@@ -89,7 +89,7 @@ The format of the max route friendly message `@skeletonformat=1` with no orienta
 * `userid` is an int32 which represents a user id, the same user/player id as described in previous sections
 * `jointname` is one of the strings listed below; these are the same joint names as used by jit.openni
 * `x, y, z` are float32 and their values are influenced by `@distmeter` and `@flipx`
-* `confidence` is a floating point number representing the sensor's confidence in the data values. The confidence value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence
+* `confidence` is a floating point number representing the sensor's confidence in the data values. The confidence value is [0.0, 0.5, 1.0] with 1.0 indicating the highest confidence. This confidence can be used to filter data by your patch or automatically with the [@posconfidence](Attributes#visual-adjustment) attribute.
 
 Supported `jointname` for all output formats are:
 
