@@ -7,27 +7,28 @@ Strongly recommended sources of additional learning and documentation include
 
 ### Hardware Requirements #
 
-* Cycling74 Max requirements at https://cycling74.com/products/max
-* Kinect requirements https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh855359(v=ieb.10)
+* [Cycling74 Max requirements](https://cycling74.com/products/max)
+* [Microsoft's Kinect requirements](https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh855359(v=ieb.10))
+* Windows 10 (64-bit) is highly recommended. Windows 7 and 8.1 also worked when tested in the past.
 
 ### Setup Guide #
-1. Install Windows 10 64-bit. Windows 7 and 8.1 also worked when tested in the past.
-2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested.
-3. Install the Kinect for Windows v1 Runtime.  
+
+1. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested.
+2. Install the Kinect for Windows v1 Runtime.  
 Runtime v1.5.2 is the oldest version supported. Some features of dp.kinect will be unavailable.  
 [Runtime v1.7](http://www.microsoft.com/en-us/download/details.aspx?id=36997) has received the most testing.  
 [Runtime v1.8](http://www.microsoft.com/en-us/download/details.aspx?id=40278) may work better on some Windows 10 computers.
-4. Plug your Kinect for Windows v1 sensor into a USB 2.0 port. Please do not plug any other USB devices into the same USB 2.0 controller because the Microsoft Kinect drivers need a lot of bandwidth.
-5. Download dp.kinect from http://hidale.com/shop/dp-kinect/#download. Open the ZIP archive.
-6. Place all files from this ZIP archive into a common directory.
-7. To use (optional) face tracking...  
+3. Plug your Kinect for Windows v1 sensor into a USB 2.0 port. Please do not plug any other USB devices into the same USB 2.0 controller because the Microsoft Kinect drivers need a lot of bandwidth.
+4. Download dp.kinect from http://hidale.com/shop/dp-kinect/#download. Open the ZIP archive.
+5. Place all files from this ZIP archive into a common directory.
+6. To use (optional) face tracking...  
 Download the [face tracking data](http://hidale.com/shop/dp-kinect/#download) ZIP file. Open the ZIP archive.  
 Place the FaceTrackData.dll from this ZIP archive into the same directory as the dp.kinect external.  
 For a 64-bit setup, that means dp.kinect.mxe64 and FaceTrackData.dll will be in the same folder.
-8. To use (optional) speech recognition...  
+7. To use (optional) speech recognition...  
 Install the [Microsoft Speech Platform v11 Runtime](https://www.microsoft.com/en-us/download/details.aspx?id=27225)  
 Install the [Kinect for Windows v1 Language Packs](https://www.microsoft.com/en-us/download/details.aspx?id=34809) for your needed language(s). Please note, the demo patcher includes an example that uses the EN-US language.
-9. Next, you must register dp.kinect.
+8. Next, you must register dp.kinect.
 
 ### Register dp.kinect #
 1. Open the dp.kinect patch from the ZIP archive.
