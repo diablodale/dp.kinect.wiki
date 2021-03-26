@@ -5,6 +5,11 @@ Strongly recommended sources of additional learning and documentation include
 * Microsoft [Kinect programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx). This guide teaches you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
 * The demo patch included with dp.kinect. This demo patch demonstrates simple and quick usage of dp.kinect. You can also find advanced usage in the subpatch.
 
+### Hardware Requirements #
+
+* Cycling74 Max requirements at https://cycling74.com/products/max
+* Kinect requirements https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh855359(v=ieb.10)
+
 ### Setup Guide #
 1. Install Windows 10 64-bit. Windows 7 and 8.1 also worked when tested in the past.
 2. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested.
