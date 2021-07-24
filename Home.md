@@ -5,11 +5,13 @@ Strongly recommended sources of additional learning and documentation include
 * Microsoft [Kinect programming guide](http://msdn.microsoft.com/en-us/library/hh855348.aspx). This guide teaches you about the coordinate system for the Kinect, depth maps and their range, skeletal tracking, facial recognition, and much more.
 * The demo patch included with dp.kinect. This demo patch demonstrates simple and quick usage of dp.kinect. You can also find advanced usage in the subpatch.
 
-### Hardware Requirements #
+### Computer Requirements #
 
 * [Cycling74 Max requirements](https://cycling74.com/products/max)
 * [Microsoft's Kinect requirements](https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh855359(v=ieb.10))
 * Windows 10 (64-bit) is highly recommended. Windows 7 and 8.1 also worked when tested in the past.
+* Kinect for Windows drivers are incompatible with the Windows 10 Memory Integrity feature. Microsoft does not intend to update
+  the drivers. If you need to turn this feature off, press the Windows key, type `Memory integrity`, then change the feature to Off.
 
 ### Setup Guide #
 
