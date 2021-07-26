@@ -10,9 +10,7 @@ Strongly recommended sources of additional learning and documentation include
 * [Cycling74 Max requirements](https://cycling74.com/products/max)
 * [Microsoft's Kinect requirements](https://docs.microsoft.com/en-us/previous-versions/windows/kinect-1.8/hh855359(v=ieb.10))
 * Windows 10 (64-bit) is highly recommended. Windows 7 and 8.1 also worked when tested in the past.
-* Kinect for Windows drivers are incompatible with the Windows 10 Memory Integrity feature. Microsoft does not intend to update
-  the drivers. If you need to turn this feature off, press the Windows key, type `Memory integrity`, then change the feature to Off.
-
+* Kinect for Windows drivers are incompatible with the Windows 10 Memory Integrity feature. Details https://github.com/diablodale/dp.kinect/issues/54
 ### Setup Guide #
 
 1. Install [Cycling74 Max 6.x (32 or 64-bit)](http://cycling74.com/downloads/) or newer. Max 5.1.9 has only been casually tested.
